@@ -1,0 +1,4410 @@
+{
+  "benchmark_name": "BW-VOLRISK-PRISM",
+  "authors": "Deen Aslam, Theo Coleman (BespokeWorks AI Ltd)",
+  "license": "CC-BY-4.0",
+  "data_files_hashed": 18,
+  "n_assets": 17,
+  "assets": [
+    "SP500",
+    "NASDAQ",
+    "DOWJONES",
+    "RUSSELL2000",
+    "FTSE100",
+    "DAX",
+    "CAC40",
+    "SMI",
+    "NIKKEI225",
+    "HANGSENG",
+    "ASX200",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "GOLD",
+    "WTI_CRUDE",
+    "US10Y_YIELD"
+  ],
+  "asset_classes": {
+    "SP500": "US_Equity",
+    "NASDAQ": "US_Equity",
+    "DOWJONES": "US_Equity",
+    "RUSSELL2000": "US_Equity",
+    "FTSE100": "EU_Equity",
+    "DAX": "EU_Equity",
+    "CAC40": "EU_Equity",
+    "SMI": "EU_Equity",
+    "NIKKEI225": "APAC_Equity",
+    "HANGSENG": "APAC_Equity",
+    "ASX200": "APAC_Equity",
+    "EURUSD": "FX",
+    "GBPUSD": "FX",
+    "USDJPY": "FX",
+    "GOLD": "Commodity",
+    "WTI_CRUDE": "Commodity",
+    "US10Y_YIELD": "Rates"
+  },
+  "oos_start_date": "2006-01-01",
+  "total_raw_asset_days": 109301,
+  "total_oos_asset_days": 85904,
+  "crisis_regimes": {
+    "GFC_2008_2009": [
+      "2008-09-01",
+      "2009-06-30"
+    ],
+    "Euro_Debt_2011": [
+      "2011-07-01",
+      "2011-12-31"
+    ],
+    "COVID_2020": [
+      "2020-02-15",
+      "2020-06-30"
+    ],
+    "Rate_Shock_2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ]
+  },
+  "aggregate_models": {
+    "EWMA_RiskMetrics": {
+      "mean_qlike": 0.7560404153210952,
+      "median_qlike": 0.4457902213617972,
+      "pooled_qlike": 0.7652807105720929,
+      "mean_log_rv_mse": 1.1189511487451953,
+      "mean_log_rv_r2": 0.10509236048223704,
+      "pooled_log_rv_r2": 0.3457110079999136,
+      "mean_var99_breach_rate_pct": 2.1516178458410784,
+      "mean_abs_var99_calib_err_pct": 1.1516178458410784,
+      "kupiec_pass_count": 0,
+      "christoffersen_pass_count": 0,
+      "mean_basel_green_zone_pct": 36.11849010801455,
+      "mean_basel_red_zone_pct": 5.267084135664983,
+      "mean_es975_fz0_loss": -3.4725291940532066,
+      "pooled_es975_fz0_loss": -3.4768755033914265,
+      "mean_abs_acerbi_z2": 0.6741703329539055,
+      "mean_acerbi_z2": -0.6741703329539055,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.5518866697153022,
+        "Euro_Debt_2011": 0.6411225965139414,
+        "COVID_2020": 0.9258264313489635,
+        "Rate_Shock_2022": 0.5154367957048425
+      }
+    },
+    "GARCH_11": {
+      "mean_qlike": 0.5508764676828084,
+      "median_qlike": 0.3905593240537883,
+      "pooled_qlike": 0.5553650804680285,
+      "mean_log_rv_mse": 0.9120379310590807,
+      "mean_log_rv_r2": 0.27829588152409274,
+      "pooled_log_rv_r2": 0.46623454140150244,
+      "mean_var99_breach_rate_pct": 1.2778821859676004,
+      "mean_abs_var99_calib_err_pct": 0.2778821859676006,
+      "kupiec_pass_count": 7,
+      "christoffersen_pass_count": 6,
+      "mean_basel_green_zone_pct": 77.354469476624,
+      "mean_basel_red_zone_pct": 0.3752546749538155,
+      "mean_es975_fz0_loss": -3.522145773491021,
+      "pooled_es975_fz0_loss": -3.526376912415819,
+      "mean_abs_acerbi_z2": 0.13427849655438404,
+      "mean_acerbi_z2": -0.13172570621466673,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.559838331288822,
+        "Euro_Debt_2011": 0.4710097709346545,
+        "COVID_2020": 0.7146654264908555,
+        "Rate_Shock_2022": 0.37310409180807974
+      }
+    },
+    "GJR_GARCH": {
+      "mean_qlike": 0.5333391546257548,
+      "median_qlike": 0.3645841131292888,
+      "pooled_qlike": 0.5377792845584866,
+      "mean_log_rv_mse": 0.8718773267184071,
+      "mean_log_rv_r2": 0.3103483700824621,
+      "pooled_log_rv_r2": 0.4896442790403196,
+      "mean_var99_breach_rate_pct": 1.26762283688221,
+      "mean_abs_var99_calib_err_pct": 0.26762283688221006,
+      "kupiec_pass_count": 10,
+      "christoffersen_pass_count": 10,
+      "mean_basel_green_zone_pct": 78.79736529924378,
+      "mean_basel_red_zone_pct": 0.45589709043440635,
+      "mean_es975_fz0_loss": -3.5403776967392866,
+      "pooled_es975_fz0_loss": -3.5444385171195236,
+      "mean_abs_acerbi_z2": 0.1288324957892644,
+      "mean_acerbi_z2": -0.12765883186813784,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.5371224281153251,
+        "Euro_Debt_2011": 0.43132606659691636,
+        "COVID_2020": 0.6288177931020483,
+        "Rate_Shock_2022": 0.3549124176936469
+      }
+    },
+    "HAR_RV": {
+      "mean_qlike": 0.5213564813477339,
+      "median_qlike": 0.3730972592850824,
+      "pooled_qlike": 0.5255789632927752,
+      "mean_log_rv_mse": 0.8300386743442493,
+      "mean_log_rv_r2": 0.3435689574951969,
+      "pooled_log_rv_r2": 0.514442433357248,
+      "mean_var99_breach_rate_pct": 1.222535536114617,
+      "mean_abs_var99_calib_err_pct": 0.222535536114617,
+      "kupiec_pass_count": 13,
+      "christoffersen_pass_count": 8,
+      "mean_basel_green_zone_pct": 77.87864310626532,
+      "mean_basel_red_zone_pct": 0.1936879207836244,
+      "mean_es975_fz0_loss": -3.564132336762927,
+      "pooled_es975_fz0_loss": -3.5685322457932735,
+      "mean_abs_acerbi_z2": 0.10328431969967933,
+      "mean_acerbi_z2": -0.10328431969967933,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.6176784006012149,
+        "Euro_Debt_2011": 0.3908408692358234,
+        "COVID_2020": 0.675909027968073,
+        "Rate_Shock_2022": 0.3233661693878275
+      }
+    },
+    "HARQ": {
+      "mean_qlike": 0.7638866116657712,
+      "median_qlike": 0.370541253638515,
+      "pooled_qlike": 0.7661191626319959,
+      "mean_log_rv_mse": 0.8242013657615601,
+      "mean_log_rv_r2": 0.34795283704488655,
+      "pooled_log_rv_r2": 0.5178433559587423,
+      "mean_var99_breach_rate_pct": 1.222524884991834,
+      "mean_abs_var99_calib_err_pct": 0.22252488499183384,
+      "kupiec_pass_count": 14,
+      "christoffersen_pass_count": 10,
+      "mean_basel_green_zone_pct": 78.74766180900198,
+      "mean_basel_red_zone_pct": 0.23835180000559997,
+      "mean_es975_fz0_loss": -3.57443550874221,
+      "pooled_es975_fz0_loss": -3.5788984904723873,
+      "mean_abs_acerbi_z2": 0.09137770907776631,
+      "mean_acerbi_z2": -0.08850240704230908,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 6.632796215867406,
+        "Euro_Debt_2011": 0.3802031821485473,
+        "COVID_2020": 0.5774302808620702,
+        "Rate_Shock_2022": 0.3218273941366258
+      }
+    },
+    "SHAR": {
+      "mean_qlike": 0.5213559754543033,
+      "median_qlike": 0.34393414618430573,
+      "pooled_qlike": 0.525923914856037,
+      "mean_log_rv_mse": 0.8048091739821851,
+      "mean_log_rv_r2": 0.3640048337342262,
+      "pooled_log_rv_r2": 0.5291345384377502,
+      "mean_var99_breach_rate_pct": 1.2459836273578624,
+      "mean_abs_var99_calib_err_pct": 0.24598362735786233,
+      "kupiec_pass_count": 12,
+      "christoffersen_pass_count": 9,
+      "mean_basel_green_zone_pct": 76.16446584010144,
+      "mean_basel_red_zone_pct": 0.3000625695073538,
+      "mean_es975_fz0_loss": -3.5711609071210364,
+      "pooled_es975_fz0_loss": -3.5754831868868298,
+      "mean_abs_acerbi_z2": 0.09673651179326426,
+      "mean_acerbi_z2": -0.09673651179326426,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.5866268971369601,
+        "Euro_Debt_2011": 0.36338128071792597,
+        "COVID_2020": 0.6340253928750529,
+        "Rate_Shock_2022": 0.31478221706841736
+      }
+    },
+    "LightGBM_QLIKE": {
+      "mean_qlike": 0.5238291780028108,
+      "median_qlike": 0.3299424488080775,
+      "pooled_qlike": 0.5284775212726892,
+      "mean_log_rv_mse": 0.7805533278983434,
+      "mean_log_rv_r2": 0.3850560113553666,
+      "pooled_log_rv_r2": 0.5433075969928127,
+      "mean_var99_breach_rate_pct": 1.2869838610852151,
+      "mean_abs_var99_calib_err_pct": 0.2869838610852151,
+      "kupiec_pass_count": 10,
+      "christoffersen_pass_count": 8,
+      "mean_basel_green_zone_pct": 74.87875464730213,
+      "mean_basel_red_zone_pct": 0.8171402188527407,
+      "mean_es975_fz0_loss": -3.6027392598876786,
+      "pooled_es975_fz0_loss": -3.607115137262803,
+      "mean_abs_acerbi_z2": 0.1423326288308607,
+      "mean_acerbi_z2": -0.1423326288308607,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 1.6278066685560708,
+        "Euro_Debt_2011": 0.31483820941859386,
+        "COVID_2020": 0.7698164096538017,
+        "Rate_Shock_2022": 0.2880229537441306
+      }
+    },
+    "CatBoost_QLIKE": {
+      "mean_qlike": 0.5250183366165853,
+      "median_qlike": 0.3269626505823592,
+      "pooled_qlike": 0.5296650319092554,
+      "mean_log_rv_mse": 0.779955702480581,
+      "mean_log_rv_r2": 0.38533488444633823,
+      "pooled_log_rv_r2": 0.5436441352788337,
+      "mean_var99_breach_rate_pct": 1.2929264221239618,
+      "mean_abs_var99_calib_err_pct": 0.2929264221239618,
+      "kupiec_pass_count": 9,
+      "christoffersen_pass_count": 7,
+      "mean_basel_green_zone_pct": 75.4173517836618,
+      "mean_basel_red_zone_pct": 0.7760031167587665,
+      "mean_es975_fz0_loss": -3.5984562138455796,
+      "pooled_es975_fz0_loss": -3.6028222408867547,
+      "mean_abs_acerbi_z2": 0.1444010167580356,
+      "mean_acerbi_z2": -0.1444010167580356,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 1.610904466065879,
+        "Euro_Debt_2011": 0.31620955378289745,
+        "COVID_2020": 0.8461580503823916,
+        "Rate_Shock_2022": 0.29215675518572
+      }
+    },
+    "BW_VOLRISK_PRISM": {
+      "mean_qlike": 0.4608146630280332,
+      "median_qlike": 0.30069680193268555,
+      "pooled_qlike": 0.4649278895097931,
+      "mean_log_rv_mse": 0.7248709967416668,
+      "mean_log_rv_r2": 0.43026192292443133,
+      "pooled_log_rv_r2": 0.5759221218964907,
+      "mean_var99_breach_rate_pct": 1.0068708265376045,
+      "mean_abs_var99_calib_err_pct": 0.03712630676800794,
+      "kupiec_pass_count": 17,
+      "christoffersen_pass_count": 17,
+      "mean_basel_green_zone_pct": 90.3459249358372,
+      "mean_basel_red_zone_pct": 0.0,
+      "mean_es975_fz0_loss": -3.64068931579788,
+      "pooled_es975_fz0_loss": -3.6453335180550686,
+      "mean_abs_acerbi_z2": 0.025800251431281403,
+      "mean_acerbi_z2": -0.014002884514792688,
+      "crisis_mean_qlike": {
+        "GFC_2008_2009": 0.42008334767206584,
+        "Euro_Debt_2011": 0.30769623571943716,
+        "COVID_2020": 0.41833083230587337,
+        "Rate_Shock_2022": 0.27342567148815033
+      }
+    }
+  },
+  "diebold_mariano_vs_prism": {
+    "EWMA_RiskMetrics": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 16,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.30035282106229966,
+        "dm_stat": 2.600868800004358,
+        "p_value_two_sided": 0.009298800919663064
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 0.13072895562561238,
+          "dm_stat": 5.942388332310317,
+          "p_value_two_sided": 2.8089899295480336e-09
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.3358294027164131,
+          "dm_stat": 4.72937988943255,
+          "p_value_two_sided": 2.252066409580422e-06
+        },
+        "COVID_2020": {
+          "mean_diff": 0.5117204081936768,
+          "dm_stat": 6.989253984598956,
+          "p_value_two_sided": 2.7635671528969397e-12
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.24551639083479174,
+          "dm_stat": 8.326287966161845,
+          "p_value_two_sided": 0.0
+        }
+      }
+    },
+    "GARCH_11": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 17,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.09043719095823527,
+        "dm_stat": 14.18195338465062,
+        "p_value_two_sided": 0.0
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 0.14099765505373643,
+          "dm_stat": 5.544090575401675,
+          "p_value_two_sided": 2.9548586022443146e-08
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.16414924746461718,
+          "dm_stat": 4.8135052223894625,
+          "p_value_two_sided": 1.4830572385715612e-06
+        },
+        "COVID_2020": {
+          "mean_diff": 0.2972247578197733,
+          "dm_stat": 4.487463904996831,
+          "p_value_two_sided": 7.207601845360401e-06
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.100333928031559,
+          "dm_stat": 8.221857184474395,
+          "p_value_two_sided": 2.220446049250313e-16
+        }
+      }
+    },
+    "GJR_GARCH": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 17,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.07285139504869342,
+        "dm_stat": 20.918473399710127,
+        "p_value_two_sided": 0.0
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 0.11885943062244123,
+          "dm_stat": 4.682897126007916,
+          "p_value_two_sided": 2.8284848612170066e-06
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.1244634604886781,
+          "dm_stat": 3.93786793792128,
+          "p_value_two_sided": 8.220881611942232e-05
+        },
+        "COVID_2020": {
+          "mean_diff": 0.2123555487497741,
+          "dm_stat": 4.396746111606456,
+          "p_value_two_sided": 1.0988575103620946e-05
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.08212158897494418,
+          "dm_stat": 6.719349929811299,
+          "p_value_two_sided": 1.825362083707205e-11
+        }
+      }
+    },
+    "HAR_RV": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 15,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.06065107378298206,
+        "dm_stat": 8.423067560777882,
+        "p_value_two_sided": 0.0
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 0.19965985550428225,
+          "dm_stat": 2.8168891212917644,
+          "p_value_two_sided": 0.004849126302008067
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.08267915396528355,
+          "dm_stat": 5.064152791299045,
+          "p_value_two_sided": 4.102205477529708e-07
+        },
+        "COVID_2020": {
+          "mean_diff": 0.25715966296347664,
+          "dm_stat": 4.026172656622726,
+          "p_value_two_sided": 5.669206850456021e-05
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.05014607706951879,
+          "dm_stat": 8.895980179310252,
+          "p_value_two_sided": 0.0
+        }
+      }
+    },
+    "HARQ": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 14,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.30119127312220273,
+        "dm_stat": 1.1986141525656742,
+        "p_value_two_sided": 0.23067801254948916
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 6.16107337475136,
+          "dm_stat": 1.0220294419425977,
+          "p_value_two_sided": 0.306766965852451
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.07202916605027897,
+          "dm_stat": 4.919297676489997,
+          "p_value_two_sided": 8.685529431229355e-07
+        },
+        "COVID_2020": {
+          "mean_diff": 0.1591106640195002,
+          "dm_stat": 2.9554367749407224,
+          "p_value_two_sided": 0.003122266842686683
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.04861209155936357,
+          "dm_stat": 8.698346297234815,
+          "p_value_two_sided": 0.0
+        }
+      }
+    },
+    "SHAR": {
+      "prism_wins_out_of_17": 17,
+      "prism_sig_wins_p05": 15,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.06099602534624382,
+        "dm_stat": 4.221663953808286,
+        "p_value_two_sided": 2.4250546649007276e-05
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 0.1692237057805791,
+          "dm_stat": 2.9699282845329336,
+          "p_value_two_sided": 0.0029786927789756668
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.055273650970977084,
+          "dm_stat": 4.592640766990092,
+          "p_value_two_sided": 4.376720933008116e-06
+        },
+        "COVID_2020": {
+          "mean_diff": 0.21566682472096657,
+          "dm_stat": 4.064234000070784,
+          "p_value_two_sided": 4.8190461301445e-05
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.041611208127640645,
+          "dm_stat": 8.13491434394593,
+          "p_value_two_sided": 4.440892098500626e-16
+        }
+      }
+    },
+    "LightGBM_QLIKE": {
+      "prism_wins_out_of_17": 16,
+      "prism_sig_wins_p05": 12,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.06354963176289605,
+        "dm_stat": 2.3271315583411463,
+        "p_value_two_sided": 0.019958264329621223
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 1.239472920371037,
+          "dm_stat": 2.6798176994314695,
+          "p_value_two_sided": 0.007366226493537242
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.0071209647560081255,
+          "dm_stat": 1.0571713774085563,
+          "p_value_two_sided": 0.29043338022908194
+        },
+        "COVID_2020": {
+          "mean_diff": 0.3504925169733112,
+          "dm_stat": 1.8791921189901246,
+          "p_value_two_sided": 0.06021826535246522
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.014531017179867746,
+          "dm_stat": 5.140285797988957,
+          "p_value_two_sided": 2.7432089133583304e-07
+        }
+      }
+    },
+    "CatBoost_QLIKE": {
+      "prism_wins_out_of_17": 16,
+      "prism_sig_wins_p05": 12,
+      "prism_sig_losses_p05": 0,
+      "pooled_dm": {
+        "mean_diff": 0.06473714239946225,
+        "dm_stat": 2.4026404106863186,
+        "p_value_two_sided": 0.016277184392244015
+      },
+      "crisis_pooled_dm": {
+        "GFC_2008_2009": {
+          "mean_diff": 1.2225477690486233,
+          "dm_stat": 2.5833287452642253,
+          "p_value_two_sided": 0.0097852033461312
+        },
+        "Euro_Debt_2011": {
+          "mean_diff": 0.008548782140513736,
+          "dm_stat": 1.1288201999925882,
+          "p_value_two_sided": 0.2589736895257211
+        },
+        "COVID_2020": {
+          "mean_diff": 0.42684147050363924,
+          "dm_stat": 1.7732779563466565,
+          "p_value_two_sided": 0.0761826599080555
+        },
+        "Rate_Shock_2022": {
+          "mean_diff": 0.018704035309582985,
+          "dm_stat": 5.757568741824493,
+          "p_value_two_sided": 8.533402429122816e-09
+        }
+      }
+    }
+  },
+  "prism_mean_stacking_weights": {
+    "Rough_HARQ_Spillover_Ridge": 0.5362065454327982,
+    "HARQ": 0.04753530648045763,
+    "SHAR": 0.025695825966887614,
+    "GJR_GARCH": 0.09926604019692344,
+    "LightGBM_QLIKE": 0.20514019962173877,
+    "CatBoost_QLIKE": 0.0861560823011937
+  },
+  "per_asset_metrics": {
+    "SP500": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.46741622473499134,
+        "log_rv_mse": 1.3250031573450176,
+        "log_rv_r2": 0.0997050633736215,
+        "var99_breach_rate_pct": 2.5044722719141324,
+        "var99_breaches": 126,
+        "kupiec_p": 0.0,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 22.961104140526974,
+        "basel_yellow_zone_pct": 64.09452112086993,
+        "basel_red_zone_pct": 12.944374738603095,
+        "basel_mean_250d_breaches": 6.323295692179005,
+        "es975_fz0_loss": -3.4291285747436158,
+        "es975_acerbi_z2": -0.9574825880685256,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.46293632254395184,
+          "Euro_Debt_2011": 0.553584635929387,
+          "COVID_2020": 0.8083558001303032,
+          "Rate_Shock_2022": 0.3860099999105777
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.3905593240537883,
+        "log_rv_mse": 0.8719303445093783,
+        "log_rv_r2": 0.40755275193032436,
+        "var99_breach_rate_pct": 1.3913734843967402,
+        "var99_breaches": 70,
+        "kupiec_p": 0.008434872252310543,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0019714240311613507,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.85445420326224,
+        "basel_yellow_zone_pct": 21.81095775826014,
+        "basel_red_zone_pct": 0.3345880384776244,
+        "basel_mean_250d_breaches": 3.292346298619824,
+        "es975_fz0_loss": -3.546209468023725,
+        "es975_acerbi_z2": -0.11547406395370108,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30418649411397986,
+          "Euro_Debt_2011": 0.3779109510991402,
+          "COVID_2020": 0.5398910653300988,
+          "Rate_Shock_2022": 0.3380206784521529
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.35861361382035506,
+        "log_rv_mse": 0.7783194235068944,
+        "log_rv_r2": 0.4711582140941577,
+        "var99_breach_rate_pct": 1.351619956271119,
+        "var99_breaches": 68,
+        "kupiec_p": 0.017353879630852553,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.03609372196228999,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 81.34671685487244,
+        "basel_yellow_zone_pct": 17.335842743621914,
+        "basel_red_zone_pct": 1.3174404015056462,
+        "basel_mean_250d_breaches": 3.182559598494354,
+        "es975_fz0_loss": -3.5758283037852743,
+        "es975_acerbi_z2": -0.12087842645484526,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.25112940236592257,
+          "Euro_Debt_2011": 0.33510618585870416,
+          "COVID_2020": 0.5357508112151989,
+          "Rate_Shock_2022": 0.29424054477636385
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.36203208085078925,
+        "log_rv_mse": 0.8021792990048674,
+        "log_rv_r2": 0.4549462337828025,
+        "var99_breach_rate_pct": 1.3714967203339297,
+        "var99_breaches": 69,
+        "kupiec_p": 0.012177876118474096,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.002493680860429226,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 70.95357590966123,
+        "basel_yellow_zone_pct": 29.046424090338768,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.383521539104977,
+        "es975_fz0_loss": -3.595068321140927,
+        "es975_acerbi_z2": -0.0955747717209019,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30572372237659967,
+          "Euro_Debt_2011": 0.33768600193820414,
+          "COVID_2020": 0.546852721702118,
+          "Rate_Shock_2022": 0.3167133410408828
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3535929105828532,
+        "log_rv_mse": 0.7869166858077842,
+        "log_rv_r2": 0.46531666445298614,
+        "var99_breach_rate_pct": 1.2919896640826873,
+        "var99_breaches": 65,
+        "kupiec_p": 0.04639453093676693,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0053769988652351275,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.62442492680887,
+        "basel_yellow_zone_pct": 22.375575073191133,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.174404015056462,
+        "es975_fz0_loss": -3.6117539263313905,
+        "es975_acerbi_z2": -0.10789921207977726,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2995785325619556,
+          "Euro_Debt_2011": 0.32334821561140037,
+          "COVID_2020": 0.43620628840018033,
+          "Rate_Shock_2022": 0.31460017846718213
+        }
+      },
+      "SHAR": {
+        "qlike": 0.3421739074659242,
+        "log_rv_mse": 0.7485870251480949,
+        "log_rv_r2": 0.49136037553641565,
+        "var99_breach_rate_pct": 1.351619956271119,
+        "var99_breaches": 68,
+        "kupiec_p": 0.017353879630852553,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.012735347029276034,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 68.3814303638645,
+        "basel_yellow_zone_pct": 31.618569636135508,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.397323295692179,
+        "es975_fz0_loss": -3.6024970518439683,
+        "es975_acerbi_z2": -0.09450189498477757,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2909664763869366,
+          "Euro_Debt_2011": 0.30033942057215424,
+          "COVID_2020": 0.49457853557001424,
+          "Rate_Shock_2022": 0.30028702986858735
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.3299424488080775,
+        "log_rv_mse": 0.7160390714479629,
+        "log_rv_r2": 0.5134756118295082,
+        "var99_breach_rate_pct": 1.2522361359570662,
+        "var99_breaches": 63,
+        "kupiec_p": 0.08359165090910936,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.21794423488856873,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.52739439565035,
+        "basel_yellow_zone_pct": 18.862400669176075,
+        "basel_red_zone_pct": 1.6102049351735674,
+        "basel_mean_250d_breaches": 3.1560016729401923,
+        "es975_fz0_loss": -3.6462764174755278,
+        "es975_acerbi_z2": -0.138122689282264,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5696508305288319,
+          "Euro_Debt_2011": 0.25746180731511126,
+          "COVID_2020": 0.3879151779272179,
+          "Rate_Shock_2022": 0.24524024186555562
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.3269626505823592,
+        "log_rv_mse": 0.7097822285579084,
+        "log_rv_r2": 0.5177269254523904,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09383085073002251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 78.71183605186116,
+        "basel_yellow_zone_pct": 19.468841488916773,
+        "basel_red_zone_pct": 1.819322459222083,
+        "basel_mean_250d_breaches": 3.1421999163529906,
+        "es975_fz0_loss": -3.6375971106910225,
+        "es975_acerbi_z2": -0.1403316332059752,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5481458802887638,
+          "Euro_Debt_2011": 0.26060125427003,
+          "COVID_2020": 0.3849071824866365,
+          "Rate_Shock_2022": 0.25475967083468115
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.29913783852154663,
+        "log_rv_mse": 0.6555275084998845,
+        "log_rv_r2": 0.5545911770472276,
+        "var99_breach_rate_pct": 1.0137149672033392,
+        "var99_breaches": 51,
+        "kupiec_p": 0.9222898342814351,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8302427669235928,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 96.42409033877038,
+        "basel_yellow_zone_pct": 3.5759096612296113,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.496026767043078,
+        "es975_fz0_loss": -3.6530791279806625,
+        "es975_acerbi_z2": -0.008043543427363797,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.23152936970320437,
+          "Euro_Debt_2011": 0.24793562034477204,
+          "COVID_2020": 0.35737902258682824,
+          "Rate_Shock_2022": 0.26098826581411433
+        }
+      }
+    },
+    "NASDAQ": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.4457902213617972,
+        "log_rv_mse": 1.0640820303908483,
+        "log_rv_r2": 0.22094698021031167,
+        "var99_breach_rate_pct": 2.365334923474458,
+        "var99_breaches": 119,
+        "kupiec_p": 1.1102230246251565e-16,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 1.1102230246251565e-15,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 28.774571309075704,
+        "basel_yellow_zone_pct": 64.26181514010874,
+        "basel_red_zone_pct": 6.963613550815559,
+        "basel_mean_250d_breaches": 5.985989125888749,
+        "es975_fz0_loss": -3.2944837613258318,
+        "es975_acerbi_z2": -0.8079894275640196,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.37579960239128674,
+          "Euro_Debt_2011": 0.4673442161858991,
+          "COVID_2020": 0.9672614290767211,
+          "Rate_Shock_2022": 0.36027308175925615
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.4259270959602256,
+        "log_rv_mse": 0.9097347505031843,
+        "log_rv_r2": 0.33395021779777634,
+        "var99_breach_rate_pct": 1.3714967203339297,
+        "var99_breaches": 69,
+        "kupiec_p": 0.012177876118474096,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.027278971851875444,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.57507319113341,
+        "basel_yellow_zone_pct": 24.424926808866584,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2611877875365956,
+        "es975_fz0_loss": -3.3641772777764083,
+        "es975_acerbi_z2": -0.22651219074942963,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3116037414270766,
+          "Euro_Debt_2011": 0.4270400873622121,
+          "COVID_2020": 0.7568477145554754,
+          "Rate_Shock_2022": 0.3390181257943911
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3983455709456796,
+        "log_rv_mse": 0.8273335560803207,
+        "log_rv_r2": 0.39427911868695853,
+        "var99_breach_rate_pct": 1.4311270125223614,
+        "var99_breaches": 72,
+        "kupiec_p": 0.0038927926571874494,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.010710040901929063,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 81.91133416980342,
+        "basel_yellow_zone_pct": 15.87202007528231,
+        "basel_red_zone_pct": 2.2166457549142615,
+        "basel_mean_250d_breaches": 3.191133416980343,
+        "es975_fz0_loss": -3.365718509851648,
+        "es975_acerbi_z2": -0.2563570865744216,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2719206331762234,
+          "Euro_Debt_2011": 0.38846354553243706,
+          "COVID_2020": 0.6828458684370627,
+          "Rate_Shock_2022": 0.3118768594904287
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3945082107425969,
+        "log_rv_mse": 0.8452332574065126,
+        "log_rv_r2": 0.3811740986102815,
+        "var99_breach_rate_pct": 1.2323593718942556,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10995672163606196,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.13655772638815966,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.77833542450857,
+        "basel_yellow_zone_pct": 20.221664575491427,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0702634880803013,
+        "es975_fz0_loss": -3.433462152590216,
+        "es975_acerbi_z2": -0.11333843646169228,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2709551515219631,
+          "Euro_Debt_2011": 0.3833843470836504,
+          "COVID_2020": 0.6198786055203631,
+          "Rate_Shock_2022": 0.34079968694482343
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3852670979512751,
+        "log_rv_mse": 0.8330948794306667,
+        "log_rv_r2": 0.39006104505552674,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09383085073002251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.24215809284819,
+        "basel_yellow_zone_pct": 18.75784190715182,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1748222501045587,
+        "es975_fz0_loss": -3.4407121784516153,
+        "es975_acerbi_z2": -0.08749607113635305,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.25727527495650543,
+          "Euro_Debt_2011": 0.37176055933494767,
+          "COVID_2020": 0.5304605995694037,
+          "Rate_Shock_2022": 0.33573272634729345
+        }
+      },
+      "SHAR": {
+        "qlike": 0.3782403927939479,
+        "log_rv_mse": 0.7946472039323198,
+        "log_rv_r2": 0.418209981740304,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09383085073002251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.30489335006274,
+        "basel_yellow_zone_pct": 18.695106649937266,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.171685487243831,
+        "es975_fz0_loss": -3.4335086910425554,
+        "es975_acerbi_z2": -0.11737081572376118,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2626830083269634,
+          "Euro_Debt_2011": 0.34753977823878907,
+          "COVID_2020": 0.6143790767971787,
+          "Rate_Shock_2022": 0.32811986435241386
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.34803695515606453,
+        "log_rv_mse": 0.7226429274210471,
+        "log_rv_r2": 0.47092692221271704,
+        "var99_breach_rate_pct": 1.4311270125223614,
+        "var99_breaches": 72,
+        "kupiec_p": 0.0038927926571874494,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.005449678378392386,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 72.31283981597659,
+        "basel_yellow_zone_pct": 27.41530740276035,
+        "basel_red_zone_pct": 0.27185278126306983,
+        "basel_mean_250d_breaches": 3.407779171894605,
+        "es975_fz0_loss": -3.46387787328048,
+        "es975_acerbi_z2": -0.16735197292868098,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.28882611037699807,
+          "Euro_Debt_2011": 0.3299771735678508,
+          "COVID_2020": 0.5423102467051768,
+          "Rate_Shock_2022": 0.3009132330358507
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.3481038664109294,
+        "log_rv_mse": 0.7154259800115184,
+        "log_rv_r2": 0.47621071097380674,
+        "var99_breach_rate_pct": 1.3913734843967402,
+        "var99_breaches": 70,
+        "kupiec_p": 0.008434872252310543,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.03112582773816419,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 83.70974487662066,
+        "basel_yellow_zone_pct": 15.830196570472605,
+        "basel_red_zone_pct": 0.4600585529067336,
+        "basel_mean_250d_breaches": 3.272271016311167,
+        "es975_fz0_loss": -3.466961810822457,
+        "es975_acerbi_z2": -0.1834063530493939,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.25651619751000276,
+          "Euro_Debt_2011": 0.3241109071736686,
+          "COVID_2020": 0.5280986875750028,
+          "Rate_Shock_2022": 0.3053756563617324
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.33406976700232077,
+        "log_rv_mse": 0.7034867981781355,
+        "log_rv_r2": 0.4849518187037236,
+        "var99_breach_rate_pct": 1.03359173126615,
+        "var99_breaches": 52,
+        "kupiec_p": 0.8117600317874862,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5646444279328557,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 95.31576746131326,
+        "basel_yellow_zone_pct": 4.684232538686742,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.513383521539105,
+        "es975_fz0_loss": -3.4498683736354407,
+        "es975_acerbi_z2": -0.01975290820150155,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.20998232942744285,
+          "Euro_Debt_2011": 0.31315189064676374,
+          "COVID_2020": 0.44981505644415776,
+          "Rate_Shock_2022": 0.3011156581630736
+        }
+      }
+    },
+    "DOWJONES": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.44680893098511093,
+        "log_rv_mse": 1.2198784841007257,
+        "log_rv_r2": 0.10269073855577004,
+        "var99_breach_rate_pct": 2.4448419797257004,
+        "var99_breaches": 123,
+        "kupiec_p": 0.0,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 24.299456294437473,
+        "basel_yellow_zone_pct": 67.8586365537432,
+        "basel_red_zone_pct": 7.841907151819323,
+        "basel_mean_250d_breaches": 6.154537850271852,
+        "es975_fz0_loss": -3.5341516212249213,
+        "es975_acerbi_z2": -0.8500650431386605,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.43881790737295495,
+          "Euro_Debt_2011": 0.5353316586299036,
+          "COVID_2020": 0.861479127991009,
+          "Rate_Shock_2022": 0.3455814660507176
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.38646706373026635,
+        "log_rv_mse": 0.8443013087487817,
+        "log_rv_r2": 0.3789550404700712,
+        "var99_breach_rate_pct": 1.3714967203339297,
+        "var99_breaches": 69,
+        "kupiec_p": 0.012177876118474096,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.009925342021714467,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.41530740276035,
+        "basel_yellow_zone_pct": 22.58469259723965,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.328314512756169,
+        "es975_fz0_loss": -3.6274043148201547,
+        "es975_acerbi_z2": -0.15106023772427357,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.31152226784560405,
+          "Euro_Debt_2011": 0.38564663457206555,
+          "COVID_2020": 0.5514523628643513,
+          "Rate_Shock_2022": 0.32350835178089365
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3581010136286706,
+        "log_rv_mse": 0.7666226485359777,
+        "log_rv_r2": 0.4360933391891535,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.02913951288529082,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 83.4797156001673,
+        "basel_yellow_zone_pct": 16.520284399832704,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.135926390631535,
+        "es975_fz0_loss": -3.6616174530900047,
+        "es975_acerbi_z2": -0.1473362098759039,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2698918212935459,
+          "Euro_Debt_2011": 0.33730488000678993,
+          "COVID_2020": 0.5715058347289907,
+          "Rate_Shock_2022": 0.2901795967488707
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.35256273493811224,
+        "log_rv_mse": 0.7539195808339949,
+        "log_rv_r2": 0.44543736848904314,
+        "var99_breach_rate_pct": 1.2323593718942556,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10995672163606196,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.007926182617338573,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 80.1129234629862,
+        "basel_yellow_zone_pct": 19.8870765370138,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0244667503136764,
+        "es975_fz0_loss": -3.68289337811459,
+        "es975_acerbi_z2": -0.1277232130452728,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.31083250517028177,
+          "Euro_Debt_2011": 0.3611829078406602,
+          "COVID_2020": 0.6092386665524806,
+          "Rate_Shock_2022": 0.2775880194085099
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3464391571769589,
+        "log_rv_mse": 0.743371552682316,
+        "log_rv_r2": 0.4531962096144797,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.0010015081366790968,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 79.71560016729401,
+        "basel_yellow_zone_pct": 20.284399832705983,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.129025512337934,
+        "es975_fz0_loss": -3.6983476808511475,
+        "es975_acerbi_z2": -0.13305962623833523,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3094554925693143,
+          "Euro_Debt_2011": 0.3532721809282386,
+          "COVID_2020": 0.47727955076995576,
+          "Rate_Shock_2022": 0.27640784979385513
+        }
+      },
+      "SHAR": {
+        "qlike": 0.33620615430918577,
+        "log_rv_mse": 0.7119763891302474,
+        "log_rv_r2": 0.47628963358006005,
+        "var99_breach_rate_pct": 1.2323593718942556,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10995672163606196,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.03966266577964728,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.46089502300293,
+        "basel_yellow_zone_pct": 21.539104976997073,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.06482643245504,
+        "es975_fz0_loss": -3.682909638800673,
+        "es975_acerbi_z2": -0.11691878073538886,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2830283466007833,
+          "Euro_Debt_2011": 0.34134219895562995,
+          "COVID_2020": 0.5763957974902006,
+          "Rate_Shock_2022": 0.27052767957240015
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.33064538317683784,
+        "log_rv_mse": 0.6946798753878894,
+        "log_rv_r2": 0.4890124762025009,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.02913951288529082,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.10163111668757,
+        "basel_yellow_zone_pct": 22.898368883312422,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0980761187787538,
+        "es975_fz0_loss": -3.7029500280236762,
+        "es975_acerbi_z2": -0.16786179929878697,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5761275495530174,
+          "Euro_Debt_2011": 0.2736441937382701,
+          "COVID_2020": 0.4385413437106569,
+          "Rate_Shock_2022": 0.24360084767030263
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.33277009083500325,
+        "log_rv_mse": 0.6925152412734169,
+        "log_rv_r2": 0.4906047218760412,
+        "var99_breach_rate_pct": 1.4510037765851718,
+        "var99_breaches": 73,
+        "kupiec_p": 0.002594341286002222,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0008824426242504124,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 68.48598912588875,
+        "basel_yellow_zone_pct": 31.514010874111246,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.613550815558344,
+        "es975_fz0_loss": -3.694825576919434,
+        "es975_acerbi_z2": -0.1854793236297816,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.528944219117461,
+          "Euro_Debt_2011": 0.27015314874331575,
+          "COVID_2020": 0.4928462562780374,
+          "Rate_Shock_2022": 0.2460974790693272
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.2981418189043131,
+        "log_rv_mse": 0.6301632598295636,
+        "log_rv_r2": 0.536469134723861,
+        "var99_breach_rate_pct": 0.9739614390777183,
+        "var99_breaches": 49,
+        "kupiec_p": 0.8521099465995947,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.2444848590117339,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 91.30071099958177,
+        "basel_yellow_zone_pct": 8.699289000418235,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.4130071099958177,
+        "es975_fz0_loss": -3.720798385301084,
+        "es975_acerbi_z2": -0.014993581145117396,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2527034127305121,
+          "Euro_Debt_2011": 0.2572496592009804,
+          "COVID_2020": 0.398118736488553,
+          "Rate_Shock_2022": 0.2355619034395499
+        }
+      }
+    },
+    "RUSSELL2000": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.4547546810397545,
+        "log_rv_mse": 1.371722823130681,
+        "log_rv_r2": -0.13981812019489936,
+        "var99_breach_rate_pct": 2.186444046909163,
+        "var99_breaches": 110,
+        "kupiec_p": 2.667865928174251e-13,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 2.316702385485314e-12,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 33.37515683814304,
+        "basel_yellow_zone_pct": 60.83228774571309,
+        "basel_red_zone_pct": 5.792555416143872,
+        "basel_mean_250d_breaches": 5.537850271852781,
+        "es975_fz0_loss": -3.260197856358521,
+        "es975_acerbi_z2": -0.6667222307425031,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5058716849733426,
+          "Euro_Debt_2011": 0.5404905778758885,
+          "COVID_2020": 0.6719424260216887,
+          "Rate_Shock_2022": 0.39367151166988673
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.35410840673159666,
+        "log_rv_mse": 0.8013502066133437,
+        "log_rv_r2": 0.33412678515096883,
+        "var99_breach_rate_pct": 1.0534684953289604,
+        "var99_breaches": 53,
+        "kupiec_p": 0.7055266242142649,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8055887068916938,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 84.2534504391468,
+        "basel_yellow_zone_pct": 15.746549560853198,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.549560853199498,
+        "es975_fz0_loss": -3.3227097937970256,
+        "es975_acerbi_z2": -0.11702686308006105,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.29731631392688523,
+          "Euro_Debt_2011": 0.33089160712974286,
+          "COVID_2020": 0.41120886496721437,
+          "Rate_Shock_2022": 0.3197795758435457
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3286957388112543,
+        "log_rv_mse": 0.735191817067901,
+        "log_rv_r2": 0.3891003774359637,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.17332714068557453,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.6603931409452,
+        "basel_yellow_zone_pct": 18.33960685905479,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.170012547051443,
+        "es975_fz0_loss": -3.3505752035022915,
+        "es975_acerbi_z2": -0.1029708168602006,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.24967357038338533,
+          "Euro_Debt_2011": 0.27210247013227046,
+          "COVID_2020": 0.3456661138726044,
+          "Rate_Shock_2022": 0.2797878909690807
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.33262650688673906,
+        "log_rv_mse": 0.7396168444105634,
+        "log_rv_r2": 0.38542344922388283,
+        "var99_breach_rate_pct": 1.212482607831445,
+        "var99_breaches": 61,
+        "kupiec_p": 0.14269064330184034,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.04502179795804939,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 79.5064826432455,
+        "basel_yellow_zone_pct": 20.493517356754495,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0407779171894607,
+        "es975_fz0_loss": -3.34295909032833,
+        "es975_acerbi_z2": -0.09283978896094447,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3099218471409065,
+          "Euro_Debt_2011": 0.28339850427600677,
+          "COVID_2020": 0.43330207188042724,
+          "Rate_Shock_2022": 0.29735610341966767
+        }
+      },
+      "HARQ": {
+        "qlike": 0.32762218981826824,
+        "log_rv_mse": 0.7297674996567303,
+        "log_rv_r2": 0.39360765483244986,
+        "var99_breach_rate_pct": 1.1528523156430133,
+        "var99_breaches": 58,
+        "kupiec_p": 0.2874300259155259,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.05877971005213867,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 82.99874529485571,
+        "basel_yellow_zone_pct": 17.00125470514429,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.883939774153074,
+        "es975_fz0_loss": -3.358822816258103,
+        "es975_acerbi_z2": -0.08098054395462717,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3057982511698043,
+          "Euro_Debt_2011": 0.2678489669428851,
+          "COVID_2020": 0.3331129649526342,
+          "Rate_Shock_2022": 0.29386570384099764
+        }
+      },
+      "SHAR": {
+        "qlike": 0.32136507460798747,
+        "log_rv_mse": 0.7033446768287702,
+        "log_rv_r2": 0.4155634113002703,
+        "var99_breach_rate_pct": 1.2522361359570662,
+        "var99_breaches": 63,
+        "kupiec_p": 0.08359165090910936,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.0343049687072281,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.33166039314095,
+        "basel_yellow_zone_pct": 22.668339606859057,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.148682559598494,
+        "es975_fz0_loss": -3.3299503980563117,
+        "es975_acerbi_z2": -0.09262505977410695,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2824668674132846,
+          "Euro_Debt_2011": 0.24355311250264436,
+          "COVID_2020": 0.4234121439481699,
+          "Rate_Shock_2022": 0.2889958364726376
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.32239415364694046,
+        "log_rv_mse": 0.7051354184909157,
+        "log_rv_r2": 0.41407541404551673,
+        "var99_breach_rate_pct": 1.311866428145498,
+        "var99_breaches": 66,
+        "kupiec_p": 0.033875158333148914,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.10428326319245629,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 75.3659556670849,
+        "basel_yellow_zone_pct": 24.6340443329151,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.282099539941447,
+        "es975_fz0_loss": -3.33867904978513,
+        "es975_acerbi_z2": -0.1132905589631239,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.7275423599747703,
+          "Euro_Debt_2011": 0.2136812785198603,
+          "COVID_2020": 0.30750191081348555,
+          "Rate_Shock_2022": 0.26500107147395324
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.31963850153409634,
+        "log_rv_mse": 0.7019699788568928,
+        "log_rv_r2": 0.41670570158787,
+        "var99_breach_rate_pct": 1.3317431922083085,
+        "var99_breaches": 67,
+        "kupiec_p": 0.02440690398142742,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.04698876565528498,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 74.04851526557925,
+        "basel_yellow_zone_pct": 25.95148473442074,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.301129234629862,
+        "es975_fz0_loss": -3.341010217554934,
+        "es975_acerbi_z2": -0.11738482562321129,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6656623186205867,
+          "Euro_Debt_2011": 0.2103740347005038,
+          "COVID_2020": 0.3243442404087856,
+          "Rate_Shock_2022": 0.2680140122774102
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.2901813296779208,
+        "log_rv_mse": 0.644635154581376,
+        "log_rv_r2": 0.4643474485395416,
+        "var99_breach_rate_pct": 0.9739614390777183,
+        "var99_breaches": 49,
+        "kupiec_p": 0.8521099465995947,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.7866860178086111,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 90.65244667503137,
+        "basel_yellow_zone_pct": 9.347553324968633,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.4332915098285235,
+        "es975_fz0_loss": -3.373108174752478,
+        "es975_acerbi_z2": 0.004162120645430756,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2275331837725336,
+          "Euro_Debt_2011": 0.19702159523109739,
+          "COVID_2020": 0.24946050539060224,
+          "Rate_Shock_2022": 0.25293062378342573
+        }
+      }
+    },
+    "FTSE100": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.38225716050360947,
+        "log_rv_mse": 1.0536730841962152,
+        "log_rv_r2": 0.07837917789984017,
+        "var99_breach_rate_pct": 2.336171055236587,
+        "var99_breaches": 118,
+        "kupiec_p": 4.440892098500626e-16,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 26.53061224489796,
+        "basel_yellow_zone_pct": 68.74219075385255,
+        "basel_red_zone_pct": 4.727197001249479,
+        "basel_mean_250d_breaches": 5.990628904623073,
+        "es975_fz0_loss": -3.5468679153606906,
+        "es975_acerbi_z2": -0.7311017389852872,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3494553618770318,
+          "Euro_Debt_2011": 0.44190448413413685,
+          "COVID_2020": 0.7182203898707737,
+          "Rate_Shock_2022": 0.3819758844460679
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.33500713779242164,
+        "log_rv_mse": 0.7467377285403912,
+        "log_rv_r2": 0.346847661202625,
+        "var99_breach_rate_pct": 1.3066719461492773,
+        "var99_breaches": 66,
+        "kupiec_p": 0.03645180660187586,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0008192301072895702,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 76.32236568096627,
+        "basel_yellow_zone_pct": 23.55268638067472,
+        "basel_red_zone_pct": 0.12494793835901709,
+        "basel_mean_250d_breaches": 3.144731361932528,
+        "es975_fz0_loss": -3.619003544128428,
+        "es975_acerbi_z2": -0.1043005615339041,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.28199254429937143,
+          "Euro_Debt_2011": 0.38303708587967183,
+          "COVID_2020": 0.45882107135257455,
+          "Rate_Shock_2022": 0.33365591265852623
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3229390963696661,
+        "log_rv_mse": 0.7038485020187957,
+        "log_rv_r2": 0.38436176761659513,
+        "var99_breach_rate_pct": 1.2472777667788557,
+        "var99_breaches": 63,
+        "kupiec_p": 0.08898665383362281,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.11951841279101638,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 77.42607246980425,
+        "basel_yellow_zone_pct": 22.573927530195753,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.041024573094544,
+        "es975_fz0_loss": -3.6554026117450586,
+        "es975_acerbi_z2": -0.13699471935041618,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.24894432120042828,
+          "Euro_Debt_2011": 0.32731694363617403,
+          "COVID_2020": 0.37069318586887395,
+          "Rate_Shock_2022": 0.31818916521997836
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3129058954458399,
+        "log_rv_mse": 0.6768143335787039,
+        "log_rv_r2": 0.40800786137779044,
+        "var99_breach_rate_pct": 1.148287467828153,
+        "var99_breaches": 58,
+        "kupiec_p": 0.30077864654770026,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.01035205602608702,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.19658475635151,
+        "basel_yellow_zone_pct": 21.80341524364848,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.884006663890046,
+        "es975_fz0_loss": -3.638721145599099,
+        "es975_acerbi_z2": -0.15301675197545483,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.28872501238372716,
+          "Euro_Debt_2011": 0.4158133877851746,
+          "COVID_2020": 0.5363616098656262,
+          "Rate_Shock_2022": 0.28093644827204
+        }
+      },
+      "HARQ": {
+        "qlike": 0.30776419759310036,
+        "log_rv_mse": 0.6680355869527551,
+        "log_rv_r2": 0.4156864058938894,
+        "var99_breach_rate_pct": 1.148287467828153,
+        "var99_breaches": 58,
+        "kupiec_p": 0.30077864654770026,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.01035205602608702,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 82.46563931695127,
+        "basel_yellow_zone_pct": 17.53436068304873,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.884006663890046,
+        "es975_fz0_loss": -3.6433250170939124,
+        "es975_acerbi_z2": -0.12252309950911888,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.27715558004072993,
+          "Euro_Debt_2011": 0.3801678145074431,
+          "COVID_2020": 0.387141874970354,
+          "Rate_Shock_2022": 0.2835934278732424
+        }
+      },
+      "SHAR": {
+        "qlike": 0.30345746273106966,
+        "log_rv_mse": 0.6506441699518503,
+        "log_rv_r2": 0.4308982322888738,
+        "var99_breach_rate_pct": 1.1878835874084341,
+        "var99_breaches": 60,
+        "kupiec_p": 0.1924438405677159,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.051643343312433365,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 80.00832986255728,
+        "basel_yellow_zone_pct": 19.991670137442732,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9881299458558934,
+        "es975_fz0_loss": -3.6621804701642473,
+        "es975_acerbi_z2": -0.09850244425253885,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.28127406321479104,
+          "Euro_Debt_2011": 0.38970476836497964,
+          "COVID_2020": 0.5123747557532059,
+          "Rate_Shock_2022": 0.25982011784216547
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.28616078405876666,
+        "log_rv_mse": 0.6170117653383084,
+        "log_rv_r2": 0.4603156339991803,
+        "var99_breach_rate_pct": 1.1086913482478717,
+        "var99_breaches": 56,
+        "kupiec_p": 0.4454398257425676,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.6762724218374363,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 84.27738442315702,
+        "basel_yellow_zone_pct": 15.722615576842983,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.5797584339858393,
+        "es975_fz0_loss": -3.7198298210901113,
+        "es975_acerbi_z2": -0.15415897680414248,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3115818118278184,
+          "Euro_Debt_2011": 0.28288008025592104,
+          "COVID_2020": 0.34089352284330376,
+          "Rate_Shock_2022": 0.2605595148240623
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.2797452911393414,
+        "log_rv_mse": 0.6090124827355614,
+        "log_rv_r2": 0.4673124013259068,
+        "var99_breach_rate_pct": 1.2076816471985747,
+        "var99_breaches": 61,
+        "kupiec_p": 0.1508405810126323,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.1665252432278288,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 75.88504789670971,
+        "basel_yellow_zone_pct": 24.114952103290296,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9800083298625575,
+        "es975_fz0_loss": -3.724581355503729,
+        "es975_acerbi_z2": -0.15244848272755385,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2953083989110963,
+          "Euro_Debt_2011": 0.2824270738863141,
+          "COVID_2020": 0.31033830028562664,
+          "Rate_Shock_2022": 0.26678270881794286
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.26910459935566144,
+        "log_rv_mse": 0.579364458171612,
+        "log_rv_r2": 0.4932447679983618,
+        "var99_breach_rate_pct": 0.910710750346466,
+        "var99_breaches": 46,
+        "kupiec_p": 0.5172805826652547,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.6029037089379881,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 97.58433985839233,
+        "basel_yellow_zone_pct": 2.4156601416076633,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.272594752186589,
+        "es975_fz0_loss": -3.7390204933030327,
+        "es975_acerbi_z2": 0.02401645190851376,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.22517954256878142,
+          "Euro_Debt_2011": 0.27986154206165803,
+          "COVID_2020": 0.317860055034032,
+          "Rate_Shock_2022": 0.22038473361664726
+        }
+      }
+    },
+    "DAX": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.39909492468767216,
+        "log_rv_mse": 0.9077450218875076,
+        "log_rv_r2": 0.2647105687393051,
+        "var99_breach_rate_pct": 2.3255813953488373,
+        "var99_breaches": 118,
+        "kupiec_p": 5.551115123125783e-16,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 5.773159728050814e-15,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 23.378238341968913,
+        "basel_yellow_zone_pct": 71.17098445595855,
+        "basel_red_zone_pct": 5.450777202072539,
+        "basel_mean_250d_breaches": 5.825492227979274,
+        "es975_fz0_loss": -3.364304602820862,
+        "es975_acerbi_z2": -0.7917092442991944,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.32296768370325396,
+          "Euro_Debt_2011": 0.4260106010817813,
+          "COVID_2020": 0.8263274110335573,
+          "Rate_Shock_2022": 0.37516117383457476
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.38030022390038515,
+        "log_rv_mse": 0.8252307557787742,
+        "log_rv_r2": 0.33154857537670523,
+        "var99_breach_rate_pct": 1.2219156484036262,
+        "var99_breaches": 62,
+        "kupiec_p": 0.12469640825221107,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.296775162815202,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.87564766839378,
+        "basel_yellow_zone_pct": 20.124352331606218,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0020725388601037,
+        "es975_fz0_loss": -3.4335391052446496,
+        "es975_acerbi_z2": -0.15404007860139823,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2967155031971747,
+          "Euro_Debt_2011": 0.36184435535496623,
+          "COVID_2020": 0.6865237517785432,
+          "Rate_Shock_2022": 0.36532807548889557
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3479568538625509,
+        "log_rv_mse": 0.7345668690772084,
+        "log_rv_r2": 0.4049879180128798,
+        "var99_breach_rate_pct": 1.2022073314938904,
+        "var99_breaches": 61,
+        "kupiec_p": 0.16061714341944133,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.3574279521901388,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 80.64248704663213,
+        "basel_yellow_zone_pct": 19.357512953367877,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9438341968911916,
+        "es975_fz0_loss": -3.448453146390546,
+        "es975_acerbi_z2": -0.06789484702676596,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.22639703612781528,
+          "Euro_Debt_2011": 0.26870883179182725,
+          "COVID_2020": 0.49137194751388624,
+          "Rate_Shock_2022": 0.3171101556281125
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3533060795658093,
+        "log_rv_mse": 0.7531632600430287,
+        "log_rv_r2": 0.3899245142959118,
+        "var99_breach_rate_pct": 1.1627906976744187,
+        "var99_breaches": 59,
+        "kupiec_p": 0.2559206887472809,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.26194584563791934,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 88.12435233160622,
+        "basel_yellow_zone_pct": 11.875647668393782,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.893056994818653,
+        "es975_fz0_loss": -3.4751223657894745,
+        "es975_acerbi_z2": -0.09631063310302479,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.26068699503485504,
+          "Euro_Debt_2011": 0.29021208284711225,
+          "COVID_2020": 0.6687398783926333,
+          "Rate_Shock_2022": 0.3052128260125892
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3486812618895216,
+        "log_rv_mse": 0.7494139894700914,
+        "log_rv_r2": 0.39296148939436526,
+        "var99_breach_rate_pct": 1.1627906976744187,
+        "var99_breaches": 59,
+        "kupiec_p": 0.2559206887472809,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.26194584563791934,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 84.82901554404145,
+        "basel_yellow_zone_pct": 15.17098445595855,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.871295336787565,
+        "es975_fz0_loss": -3.4771818929697162,
+        "es975_acerbi_z2": -0.09118621254360315,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2534982889830304,
+          "Euro_Debt_2011": 0.27215822380256005,
+          "COVID_2020": 0.5414777068457601,
+          "Rate_Shock_2022": 0.30533532783945877
+        }
+      },
+      "SHAR": {
+        "qlike": 0.3427953239108858,
+        "log_rv_mse": 0.7087949597285831,
+        "log_rv_r2": 0.42586361780801596,
+        "var99_breach_rate_pct": 1.103665746945211,
+        "var99_breaches": 56,
+        "kupiec_p": 0.46540311505078236,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.6919464649200725,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 80.64248704663213,
+        "basel_yellow_zone_pct": 19.357512953367877,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.7722279792746116,
+        "es975_fz0_loss": -3.485779897032457,
+        "es975_acerbi_z2": -0.040398243982809445,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2420806894954109,
+          "Euro_Debt_2011": 0.25366806069960823,
+          "COVID_2020": 0.578609615236657,
+          "Rate_Shock_2022": 0.2892239162325571
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.31031334196477434,
+        "log_rv_mse": 0.6591145933892751,
+        "log_rv_r2": 0.46610558821782955,
+        "var99_breach_rate_pct": 1.2219156484036262,
+        "var99_breaches": 62,
+        "kupiec_p": 0.12469640825221107,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.296775162815202,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.12953367875647,
+        "basel_yellow_zone_pct": 20.870466321243523,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9589637305699483,
+        "es975_fz0_loss": -3.524909114965295,
+        "es975_acerbi_z2": -0.0912746835698457,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3081516848119255,
+          "Euro_Debt_2011": 0.22005058340979886,
+          "COVID_2020": 0.43119013167422915,
+          "Rate_Shock_2022": 0.25766421095958114
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.3062320983860433,
+        "log_rv_mse": 0.6572602393434193,
+        "log_rv_r2": 0.4676076476054958,
+        "var99_breach_rate_pct": 1.1824990145841545,
+        "var99_breaches": 60,
+        "kupiec_p": 0.2041152646450467,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.42298803862821177,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.95854922279793,
+        "basel_yellow_zone_pct": 20.041450777202073,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9048704663212437,
+        "es975_fz0_loss": -3.5292458522501837,
+        "es975_acerbi_z2": -0.08452726097524588,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2880663378998364,
+          "Euro_Debt_2011": 0.2182432584579623,
+          "COVID_2020": 0.4422834973760134,
+          "Rate_Shock_2022": 0.26529041534177317
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.3007202926621746,
+        "log_rv_mse": 0.6312457297464754,
+        "log_rv_r2": 0.4886798578681185,
+        "var99_breach_rate_pct": 1.0248324793062673,
+        "var99_breaches": 52,
+        "kupiec_p": 0.8594636314721534,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5745188594436568,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 88.80829015544042,
+        "basel_yellow_zone_pct": 11.191709844559586,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.5716062176165804,
+        "es975_fz0_loss": -3.5222784013336623,
+        "es975_acerbi_z2": 0.008147101095842268,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.19186713226115928,
+          "Euro_Debt_2011": 0.20325584836451943,
+          "COVID_2020": 0.4445977219767859,
+          "Rate_Shock_2022": 0.25665221616214123
+        }
+      }
+    },
+    "CAC40": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.4157604690916502,
+        "log_rv_mse": 0.9096927587443494,
+        "log_rv_r2": 0.2715910990151653,
+        "var99_breach_rate_pct": 2.170936827694113,
+        "var99_breaches": 111,
+        "kupiec_p": 3.241851231905457e-13,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 9.813261314661759e-13,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 35.01233552631579,
+        "basel_yellow_zone_pct": 60.69078947368421,
+        "basel_red_zone_pct": 4.296875,
+        "basel_mean_250d_breaches": 5.486019736842105,
+        "es975_fz0_loss": -3.3366863713372212,
+        "es975_acerbi_z2": -0.7923645214120085,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3697810039262979,
+          "Euro_Debt_2011": 0.4186041707317291,
+          "COVID_2020": 0.735287063881895,
+          "Rate_Shock_2022": 0.36652246654694015
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.4020976954052263,
+        "log_rv_mse": 0.83572172595218,
+        "log_rv_r2": 0.3308211612344464,
+        "var99_breach_rate_pct": 1.3690592607079992,
+        "var99_breaches": 70,
+        "kupiec_p": 0.012021000505153645,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.010085025514252721,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.61677631578947,
+        "basel_yellow_zone_pct": 22.985197368421055,
+        "basel_red_zone_pct": 1.3980263157894737,
+        "basel_mean_250d_breaches": 3.169407894736842,
+        "es975_fz0_loss": -3.3943196175246877,
+        "es975_acerbi_z2": -0.19601357530408503,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3686517092541206,
+          "Euro_Debt_2011": 0.36242398127634234,
+          "COVID_2020": 0.5886677803167295,
+          "Rate_Shock_2022": 0.35998279365213093
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3724681051781601,
+        "log_rv_mse": 0.7499246405869304,
+        "log_rv_r2": 0.39952057656766937,
+        "var99_breach_rate_pct": 1.2712693135145707,
+        "var99_breaches": 65,
+        "kupiec_p": 0.06136505807431181,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09388312884742278,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 76.50082236842105,
+        "basel_yellow_zone_pct": 22.018914473684212,
+        "basel_red_zone_pct": 1.4802631578947367,
+        "basel_mean_250d_breaches": 2.9118009868421053,
+        "es975_fz0_loss": -3.4082938587347056,
+        "es975_acerbi_z2": -0.21473547507563362,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3096821850808312,
+          "Euro_Debt_2011": 0.29119025546748817,
+          "COVID_2020": 0.461674896885553,
+          "Rate_Shock_2022": 0.3208042101669489
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.35259854281517233,
+        "log_rv_mse": 0.7343560287077338,
+        "log_rv_r2": 0.41198667059752414,
+        "var99_breach_rate_pct": 1.2908273029532564,
+        "var99_breaches": 66,
+        "kupiec_p": 0.04546988755701442,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0758103512899162,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 74.69161184210526,
+        "basel_yellow_zone_pct": 25.308388157894733,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2608963815789473,
+        "es975_fz0_loss": -3.455507388227416,
+        "es975_acerbi_z2": -0.11560338456572472,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3023702102519959,
+          "Euro_Debt_2011": 0.31686911878162793,
+          "COVID_2020": 0.5561187941554065,
+          "Rate_Shock_2022": 0.29366445268896535
+        }
+      },
+      "HARQ": {
+        "qlike": 0.34811711941324874,
+        "log_rv_mse": 0.7276221006367596,
+        "log_rv_r2": 0.41737865937432794,
+        "var99_breach_rate_pct": 1.193037355759828,
+        "var99_breaches": 61,
+        "kupiec_p": 0.17820176432908674,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.1858404457686429,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 77.77549342105263,
+        "basel_yellow_zone_pct": 22.224506578947366,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.00390625,
+        "es975_fz0_loss": -3.4591822475924676,
+        "es975_acerbi_z2": -0.11507397516917672,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.29430971070159645,
+          "Euro_Debt_2011": 0.3075449978838703,
+          "COVID_2020": 0.4313088166398812,
+          "Rate_Shock_2022": 0.29555941842324307
+        }
+      },
+      "SHAR": {
+        "qlike": 0.33767152737903444,
+        "log_rv_mse": 0.683892774045269,
+        "log_rv_r2": 0.4523935920723535,
+        "var99_breach_rate_pct": 1.2908273029532564,
+        "var99_breaches": 66,
+        "kupiec_p": 0.04546988755701442,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0758103512899162,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 74.0953947368421,
+        "basel_yellow_zone_pct": 25.904605263157894,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2181332236842106,
+        "es975_fz0_loss": -3.4735061432369867,
+        "es975_acerbi_z2": -0.11360909281453258,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30106764003322717,
+          "Euro_Debt_2011": 0.27088491415693455,
+          "COVID_2020": 0.5002682486279474,
+          "Rate_Shock_2022": 0.2761912260322214
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.3094716761065552,
+        "log_rv_mse": 0.6415651864711307,
+        "log_rv_r2": 0.4862861247432463,
+        "var99_breach_rate_pct": 1.251711324075885,
+        "var99_breaches": 64,
+        "kupiec_p": 0.081725698006484,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.03491513115070777,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.17927631578947,
+        "basel_yellow_zone_pct": 22.820723684210524,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0137746710526314,
+        "es975_fz0_loss": -3.507140347390987,
+        "es975_acerbi_z2": -0.11454402680410625,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.36461984336225,
+          "Euro_Debt_2011": 0.21542798194711935,
+          "COVID_2020": 0.4224052793370458,
+          "Rate_Shock_2022": 0.2652573158421583
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.3069303552602677,
+        "log_rv_mse": 0.6391296340678523,
+        "log_rv_r2": 0.48823631950110247,
+        "var99_breach_rate_pct": 1.251711324075885,
+        "var99_breaches": 64,
+        "kupiec_p": 0.081725698006484,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.11430839545802929,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 77.11759868421053,
+        "basel_yellow_zone_pct": 22.142269736842106,
+        "basel_red_zone_pct": 0.7401315789473684,
+        "basel_mean_250d_breaches": 2.998972039473684,
+        "es975_fz0_loss": -3.5118661985881423,
+        "es975_acerbi_z2": -0.12522469597114538,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3658977950036294,
+          "Euro_Debt_2011": 0.22600623035032036,
+          "COVID_2020": 0.4181620470970522,
+          "Rate_Shock_2022": 0.2615044297794916
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.2987851163495982,
+        "log_rv_mse": 0.6063011339175538,
+        "log_rv_r2": 0.5145227458638516,
+        "var99_breach_rate_pct": 1.0365734402503424,
+        "var99_breaches": 53,
+        "kupiec_p": 0.7938807926825069,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8300356177124022,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 91.40625,
+        "basel_yellow_zone_pct": 8.59375,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.4921875,
+        "es975_fz0_loss": -3.5159348164723925,
+        "es975_acerbi_z2": 0.01080834656313645,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.22943774748950002,
+          "Euro_Debt_2011": 0.2347242351324264,
+          "COVID_2020": 0.33602232458549186,
+          "Rate_Shock_2022": 0.24613861638501494
+        }
+      }
+    },
+    "SMI": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.3905847335981236,
+        "log_rv_mse": 0.894708167558604,
+        "log_rv_r2": 0.20463590969922285,
+        "var99_breach_rate_pct": 2.433187076186677,
+        "var99_breaches": 122,
+        "kupiec_p": 0.0,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 18.090241343126966,
+        "basel_yellow_zone_pct": 75.697796432319,
+        "basel_red_zone_pct": 6.21196222455404,
+        "basel_mean_250d_breaches": 6.166631689401889,
+        "es975_fz0_loss": -3.5481052910463067,
+        "es975_acerbi_z2": -0.7971938556497047,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.420259157168895,
+          "Euro_Debt_2011": 0.4750095577168792,
+          "COVID_2020": 0.697764129808703,
+          "Rate_Shock_2022": 0.3232912893672148
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.36309181704736687,
+        "log_rv_mse": 0.7924572379108044,
+        "log_rv_r2": 0.29553338955977637,
+        "var99_breach_rate_pct": 1.2365376944555246,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10450208109904802,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.2589941253186281,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.78384050367261,
+        "basel_yellow_zone_pct": 18.216159496327386,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0967471143756558,
+        "es975_fz0_loss": -3.6326806833828376,
+        "es975_acerbi_z2": -0.16122038001308558,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.41126986188143216,
+          "Euro_Debt_2011": 0.3299354759117874,
+          "COVID_2020": 0.3814874027842434,
+          "Rate_Shock_2022": 0.3235778407297326
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3458111460905464,
+        "log_rv_mse": 0.7320742333304043,
+        "log_rv_r2": 0.3492117567068739,
+        "var99_breach_rate_pct": 1.2764260071798963,
+        "var99_breaches": 64,
+        "kupiec_p": 0.05922602910751906,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.07374601839151207,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 77.04092339979015,
+        "basel_yellow_zone_pct": 22.959076600209862,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1334732423924447,
+        "es975_fz0_loss": -3.677134547666248,
+        "es975_acerbi_z2": -0.12069677880708385,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3757269523847991,
+          "Euro_Debt_2011": 0.24868276490841176,
+          "COVID_2020": 0.32171753623014754,
+          "Rate_Shock_2022": 0.2924188380537665
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3760362456202447,
+        "log_rv_mse": 0.7186870996880382,
+        "log_rv_r2": 0.36111244763299977,
+        "var99_breach_rate_pct": 1.2564818508177105,
+        "var99_breaches": 63,
+        "kupiec_p": 0.07920619039810595,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.006867260873435033,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.96432318992655,
+        "basel_yellow_zone_pct": 22.03567681007345,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.144386149003148,
+        "es975_fz0_loss": -3.6781538264455262,
+        "es975_acerbi_z2": -0.09971567979122242,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.4056740392546418,
+          "Euro_Debt_2011": 0.32607992297102706,
+          "COVID_2020": 0.4053928288388164,
+          "Rate_Shock_2022": 0.27182215004581334
+        }
+      },
+      "HARQ": {
+        "qlike": 4.643324737338965,
+        "log_rv_mse": 0.7359103554382459,
+        "log_rv_r2": 0.3458015790855924,
+        "var99_breach_rate_pct": 1.2963701635420821,
+        "var99_breaches": 65,
+        "kupiec_p": 0.043692824273346975,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.005168135339100766,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.84470094438615,
+        "basel_yellow_zone_pct": 24.155299055613852,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.219517313746065,
+        "es975_fz0_loss": -3.679189398925449,
+        "es975_acerbi_z2": -0.07973944581197268,
+        "crisis_qlike": {
+          "GFC_2008_2009": 104.33559380455706,
+          "Euro_Debt_2011": 0.3098608335089915,
+          "COVID_2020": 0.3963138241559183,
+          "Rate_Shock_2022": 0.2715976791290103
+        }
+      },
+      "SHAR": {
+        "qlike": 0.34393414618430573,
+        "log_rv_mse": 0.6835290175437952,
+        "log_rv_r2": 0.39236674600123744,
+        "var99_breach_rate_pct": 1.316314319904268,
+        "var99_breaches": 66,
+        "kupiec_p": 0.031803944901866554,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.019030712772866054,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 76.32738719832109,
+        "basel_yellow_zone_pct": 23.67261280167891,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2316894018887723,
+        "es975_fz0_loss": -3.6949723906843133,
+        "es975_acerbi_z2": -0.12229275494160552,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.9456495160399323,
+          "Euro_Debt_2011": 0.2625807220058628,
+          "COVID_2020": 0.3581870191308965,
+          "Rate_Shock_2022": 0.2558029776696106
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.2830175279289696,
+        "log_rv_mse": 0.6112579761050246,
+        "log_rv_r2": 0.45661315976304373,
+        "var99_breach_rate_pct": 1.316314319904268,
+        "var99_breaches": 66,
+        "kupiec_p": 0.031803944901866554,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.04137506980137151,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 79.95802728226653,
+        "basel_yellow_zone_pct": 20.041972717733472,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2035676810073452,
+        "es975_fz0_loss": -3.764683357461337,
+        "es975_acerbi_z2": -0.08193433956865648,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.4424155103255263,
+          "Euro_Debt_2011": 0.21303998061255736,
+          "COVID_2020": 0.2515369373258057,
+          "Rate_Shock_2022": 0.24458250185013852
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.2829447062774598,
+        "log_rv_mse": 0.6154256415763609,
+        "log_rv_r2": 0.45290825175339344,
+        "var99_breach_rate_pct": 1.336258476266454,
+        "var99_breaches": 67,
+        "kupiec_p": 0.022843283361159705,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.03026323890546989,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.63588667366211,
+        "basel_yellow_zone_pct": 21.36411332633788,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.214900314795383,
+        "es975_fz0_loss": -3.7552070627286627,
+        "es975_acerbi_z2": -0.08233626272666728,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.42282662184842557,
+          "Euro_Debt_2011": 0.21762768042502217,
+          "COVID_2020": 0.2667820403387172,
+          "Rate_Shock_2022": 0.24300322813056846
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.27347872838068293,
+        "log_rv_mse": 0.5947527543276983,
+        "log_rv_r2": 0.47128572136484215,
+        "var99_breach_rate_pct": 1.0171519744714799,
+        "var99_breaches": 51,
+        "kupiec_p": 0.9031197108889566,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5876633266311088,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 94.18677859391396,
+        "basel_yellow_zone_pct": 5.813221406086044,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.56096537250787,
+        "es975_fz0_loss": -3.7675765860160517,
+        "es975_acerbi_z2": -0.029749675783223406,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.40828471015458956,
+          "Euro_Debt_2011": 0.21214930910003577,
+          "COVID_2020": 0.23878395086833243,
+          "Rate_Shock_2022": 0.22305530696618014
+        }
+      }
+    },
+    "NIKKEI225": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.4353125838422672,
+        "log_rv_mse": 1.24137358402603,
+        "log_rv_r2": -0.18097159748166414,
+        "var99_breach_rate_pct": 2.1663601062742694,
+        "var99_breaches": 106,
+        "kupiec_p": 1.2404521854136874e-12,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 1.2546630401288894e-12,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 36.36950904392765,
+        "basel_yellow_zone_pct": 57.36434108527132,
+        "basel_red_zone_pct": 6.266149870801034,
+        "basel_mean_250d_breaches": 5.537467700258398,
+        "es975_fz0_loss": -3.2332956569481492,
+        "es975_acerbi_z2": -0.6792802691925095,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5018860767642631,
+          "Euro_Debt_2011": 0.37536860754525286,
+          "COVID_2020": 0.594802510402198,
+          "Rate_Shock_2022": 0.39194520020243573
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.3808414115680117,
+        "log_rv_mse": 0.9021672305286524,
+        "log_rv_r2": 0.1417298634810562,
+        "var99_breach_rate_pct": 1.3693030860412836,
+        "var99_breaches": 67,
+        "kupiec_p": 0.013954048189138257,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0025396727658212326,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 73.42807924203272,
+        "basel_yellow_zone_pct": 26.22739018087855,
+        "basel_red_zone_pct": 0.34453057708871665,
+        "basel_mean_250d_breaches": 3.2655038759689923,
+        "es975_fz0_loss": -3.2788506349519775,
+        "es975_acerbi_z2": -0.23693242822433946,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3096140636797244,
+          "Euro_Debt_2011": 0.3637888378307427,
+          "COVID_2020": 0.45966910346399287,
+          "Rate_Shock_2022": 0.3539041474688763
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3645841131292888,
+        "log_rv_mse": 0.8537597839683371,
+        "log_rv_r2": 0.1877819305058248,
+        "var99_breach_rate_pct": 1.3488657265481299,
+        "var99_breaches": 66,
+        "kupiec_p": 0.019872313888613546,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.003140778755606033,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.49526270456502,
+        "basel_yellow_zone_pct": 24.50473729543497,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2116709732988804,
+        "es975_fz0_loss": -3.317406389369523,
+        "es975_acerbi_z2": -0.20704132481449866,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2748852228832188,
+          "Euro_Debt_2011": 0.34702724433342225,
+          "COVID_2020": 0.36874811366855925,
+          "Rate_Shock_2022": 0.33410057158811757
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.37701997578454816,
+        "log_rv_mse": 0.8690335947451971,
+        "log_rv_r2": 0.1732513033482206,
+        "var99_breach_rate_pct": 1.3488657265481299,
+        "var99_breaches": 66,
+        "kupiec_p": 0.019872313888613546,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0005551944325394853,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 69.57364341085271,
+        "basel_yellow_zone_pct": 28.68217054263566,
+        "basel_red_zone_pct": 1.744186046511628,
+        "basel_mean_250d_breaches": 3.290482342807924,
+        "es975_fz0_loss": -3.2767471760317064,
+        "es975_acerbi_z2": -0.17736907276085523,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2529763206000136,
+          "Euro_Debt_2011": 0.3700872873851484,
+          "COVID_2020": 0.3784773187475686,
+          "Rate_Shock_2022": 0.34202364179684774
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3717265247791563,
+        "log_rv_mse": 0.8648811504208376,
+        "log_rv_r2": 0.17720170061000873,
+        "var99_breach_rate_pct": 1.267116288575516,
+        "var99_breaches": 62,
+        "kupiec_p": 0.0713575699503457,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.0009462160903692673,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 72.97588285960379,
+        "basel_yellow_zone_pct": 25.452196382428944,
+        "basel_red_zone_pct": 1.5719207579672698,
+        "basel_mean_250d_breaches": 3.0751507321274762,
+        "es975_fz0_loss": -3.2825146164512056,
+        "es975_acerbi_z2": -0.15553298801848503,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.25033613989391,
+          "Euro_Debt_2011": 0.36838124717879883,
+          "COVID_2020": 0.355886803111817,
+          "Rate_Shock_2022": 0.34511019679947197
+        }
+      },
+      "SHAR": {
+        "qlike": 0.36543091567202235,
+        "log_rv_mse": 0.8387052417152233,
+        "log_rv_r2": 0.20210395817162552,
+        "var99_breach_rate_pct": 1.3488657265481299,
+        "var99_breaches": 66,
+        "kupiec_p": 0.019872313888613546,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.003140778755606033,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 68.6046511627907,
+        "basel_yellow_zone_pct": 29.651162790697676,
+        "basel_red_zone_pct": 1.744186046511628,
+        "basel_mean_250d_breaches": 3.290482342807924,
+        "es975_fz0_loss": -3.295941971470387,
+        "es975_acerbi_z2": -0.14885123996971306,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.2322967138357105,
+          "Euro_Debt_2011": 0.35216142489997254,
+          "COVID_2020": 0.3400960476810408,
+          "Rate_Shock_2022": 0.3341693084965204
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.3198702617588291,
+        "log_rv_mse": 0.7268805414473686,
+        "log_rv_r2": 0.3084875614741326,
+        "var99_breach_rate_pct": 1.307991007561823,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0387007274051101,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.020686496062860993,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 70.09043927648578,
+        "basel_yellow_zone_pct": 29.90956072351421,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.169250645994832,
+        "es975_fz0_loss": -3.3788316626744477,
+        "es975_acerbi_z2": -0.22999276742395147,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.356262095348597,
+          "Euro_Debt_2011": 0.2962803624402735,
+          "COVID_2020": 0.21236685956601,
+          "Rate_Shock_2022": 0.29634062884186796
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.32248444543257276,
+        "log_rv_mse": 0.7352265168561499,
+        "log_rv_r2": 0.3005476793646028,
+        "var99_breach_rate_pct": 1.307991007561823,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0387007274051101,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.020686496062860993,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 73.51421188630492,
+        "basel_yellow_zone_pct": 26.48578811369509,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.132644272179156,
+        "es975_fz0_loss": -3.3739734642550805,
+        "es975_acerbi_z2": -0.18555122134937685,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.34314709600139065,
+          "Euro_Debt_2011": 0.303038605317705,
+          "COVID_2020": 0.22185192692357691,
+          "Rate_Shock_2022": 0.2996398943465197
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.30069680193268555,
+        "log_rv_mse": 0.6971322708519091,
+        "log_rv_r2": 0.33678835915463157,
+        "var99_breach_rate_pct": 1.0423053341508277,
+        "var99_breaches": 51,
+        "kupiec_p": 0.7677062669565793,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.05559650296230645,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 88.88888888888889,
+        "basel_yellow_zone_pct": 11.11111111111111,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.5381136950904395,
+        "es975_fz0_loss": -3.4280306832197556,
+        "es975_acerbi_z2": -0.036891243971772125,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.190389893093477,
+          "Euro_Debt_2011": 0.2983464940399188,
+          "COVID_2020": 0.20060528558812832,
+          "Rate_Shock_2022": 0.2990594449543904
+        }
+      }
+    },
+    "HANGSENG": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.3856296054302928,
+        "log_rv_mse": 0.8513530418064332,
+        "log_rv_r2": 0.2545024491953721,
+        "var99_breach_rate_pct": 1.9289340101522845,
+        "var99_breaches": 95,
+        "kupiec_p": 6.2525573607530305e-09,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 1.711932873238453e-08,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 42.15141146278871,
+        "basel_yellow_zone_pct": 55.62446535500428,
+        "basel_red_zone_pct": 2.2241231822070144,
+        "basel_mean_250d_breaches": 4.949743370402053,
+        "es975_fz0_loss": -3.2994130349497945,
+        "es975_acerbi_z2": -0.5199769235951046,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.459435379887087,
+          "Euro_Debt_2011": 0.7048564685719404,
+          "COVID_2020": 0.7512411912728377,
+          "Rate_Shock_2022": 0.38813070861213367
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.40713835664666276,
+        "log_rv_mse": 0.8029579679600612,
+        "log_rv_r2": 0.29688017882317363,
+        "var99_breach_rate_pct": 1.3197969543147208,
+        "var99_breaches": 65,
+        "kupiec_p": 0.03154493434884664,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.018360913538523205,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.22412318220702,
+        "basel_yellow_zone_pct": 20.893926432848588,
+        "basel_red_zone_pct": 1.8819503849443968,
+        "basel_mean_250d_breaches": 3.012617621899059,
+        "es975_fz0_loss": -3.2812575954578325,
+        "es975_acerbi_z2": -0.2223503853569826,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.49504302144231,
+          "Euro_Debt_2011": 0.6915266820258513,
+          "COVID_2020": 0.7650580334457963,
+          "Rate_Shock_2022": 0.38147895770081297
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.40352119145000404,
+        "log_rv_mse": 0.7933230454967084,
+        "log_rv_r2": 0.3053171147896927,
+        "var99_breach_rate_pct": 1.3401015228426396,
+        "var99_breaches": 66,
+        "kupiec_p": 0.02258691599936047,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.07372462424285087,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 82.78443113772454,
+        "basel_yellow_zone_pct": 15.269461077844312,
+        "basel_red_zone_pct": 1.9461077844311379,
+        "basel_mean_250d_breaches": 3.103507271171942,
+        "es975_fz0_loss": -3.2962157353811414,
+        "es975_acerbi_z2": -0.21210870820127536,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.4213751275149958,
+          "Euro_Debt_2011": 0.5976025404472146,
+          "COVID_2020": 0.6472864296514718,
+          "Rate_Shock_2022": 0.34053014311976976
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3730972592850824,
+        "log_rv_mse": 0.7774168475428024,
+        "log_rv_r2": 0.31924556871532817,
+        "var99_breach_rate_pct": 1.0761421319796955,
+        "var99_breaches": 53,
+        "kupiec_p": 0.5957623493324553,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.7587909868565029,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 88.10949529512403,
+        "basel_yellow_zone_pct": 10.949529512403764,
+        "basel_red_zone_pct": 0.9409751924721984,
+        "basel_mean_250d_breaches": 2.745722840034217,
+        "es975_fz0_loss": -3.35903058099971,
+        "es975_acerbi_z2": -0.09678761512816814,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.4492381553022062,
+          "Euro_Debt_2011": 0.680722238148304,
+          "COVID_2020": 0.7776285749572978,
+          "Rate_Shock_2022": 0.34535474600672716
+        }
+      },
+      "HARQ": {
+        "qlike": 0.370541253638515,
+        "log_rv_mse": 0.7698933918724226,
+        "log_rv_r2": 0.3258335733390675,
+        "var99_breach_rate_pct": 1.1573604060913705,
+        "var99_breaches": 57,
+        "kupiec_p": 0.27888778895719524,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5148270292952897,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 86.7835757057314,
+        "basel_yellow_zone_pct": 12.275449101796406,
+        "basel_red_zone_pct": 0.9409751924721984,
+        "basel_mean_250d_breaches": 2.9595808383233533,
+        "es975_fz0_loss": -3.357987488396152,
+        "es975_acerbi_z2": -0.08052754385195038,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.442304929283376,
+          "Euro_Debt_2011": 0.650394940847916,
+          "COVID_2020": 0.703759609493664,
+          "Rate_Shock_2022": 0.3405154177192715
+        }
+      },
+      "SHAR": {
+        "qlike": 0.36409284337953846,
+        "log_rv_mse": 0.7555719222040621,
+        "log_rv_r2": 0.3383743408437344,
+        "var99_breach_rate_pct": 1.1979695431472082,
+        "var99_breaches": 59,
+        "kupiec_p": 0.17570021218118292,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.3783092305924568,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 78.65697177074422,
+        "basel_yellow_zone_pct": 19.525235243798118,
+        "basel_red_zone_pct": 1.8177929854576562,
+        "basel_mean_250d_breaches": 3.1142001710863987,
+        "es975_fz0_loss": -3.3823712945025086,
+        "es975_acerbi_z2": -0.04037524707732709,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.40783397162104784,
+          "Euro_Debt_2011": 0.6086328392890856,
+          "COVID_2020": 0.7234383641682002,
+          "Rate_Shock_2022": 0.32932753466390524
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.3625704738312441,
+        "log_rv_mse": 0.7364093031848309,
+        "log_rv_r2": 0.35515431911870143,
+        "var99_breach_rate_pct": 1.4213197969543148,
+        "var99_breaches": 70,
+        "kupiec_p": 0.005194482720711102,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.013417034779815817,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 69.39692044482464,
+        "basel_yellow_zone_pct": 30.603079555175363,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.4630025662959794,
+        "es975_fz0_loss": -3.4042655083432964,
+        "es975_acerbi_z2": -0.1602174283592046,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6619623459563259,
+          "Euro_Debt_2011": 0.39594245521917204,
+          "COVID_2020": 0.48875145347865195,
+          "Rate_Shock_2022": 0.3326895572674875
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.36116571381050266,
+        "log_rv_mse": 0.7327705317913356,
+        "log_rv_r2": 0.35834065314064,
+        "var99_breach_rate_pct": 1.401015228426396,
+        "var99_breaches": 69,
+        "kupiec_p": 0.007651354491285511,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.02851761361864702,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.6201881950385,
+        "basel_yellow_zone_pct": 23.674080410607356,
+        "basel_red_zone_pct": 0.7057313943541489,
+        "basel_mean_250d_breaches": 3.334473909324209,
+        "es975_fz0_loss": -3.4012534480103347,
+        "es975_acerbi_z2": -0.1578122166895477,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6305461422272921,
+          "Euro_Debt_2011": 0.38889617638743984,
+          "COVID_2020": 0.4777996590036396,
+          "Rate_Shock_2022": 0.31688560254964565
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.31727242804575784,
+        "log_rv_mse": 0.6739813789027297,
+        "log_rv_r2": 0.4098200833419351,
+        "var99_breach_rate_pct": 0.9137055837563453,
+        "var99_breaches": 45,
+        "kupiec_p": 0.5368098387536827,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5456420037346885,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 91.72369546621043,
+        "basel_yellow_zone_pct": 8.276304533789563,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.3248502994011977,
+        "es975_fz0_loss": -3.440358053982298,
+        "es975_acerbi_z2": 0.022255573272566775,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3196321542823589,
+          "Euro_Debt_2011": 0.4106412571216758,
+          "COVID_2020": 0.435166482817165,
+          "Rate_Shock_2022": 0.31817531107421
+        }
+      }
+    },
+    "ASX200": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.48615989324933057,
+        "log_rv_mse": 1.5120681645899552,
+        "log_rv_r2": -0.45862986032759534,
+        "var99_breach_rate_pct": 2.416320063378887,
+        "var99_breaches": 122,
+        "kupiec_p": 0.0,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 32.3125,
+        "basel_yellow_zone_pct": 58.270833333333336,
+        "basel_red_zone_pct": 9.416666666666666,
+        "basel_mean_250d_breaches": 6.030833333333334,
+        "es975_fz0_loss": -3.568698511837685,
+        "es975_acerbi_z2": -0.8490915819942737,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3947324928398711,
+          "Euro_Debt_2011": 0.6278986958192423,
+          "COVID_2020": 0.801270337762799,
+          "Rate_Shock_2022": 0.6202142863878141
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.33341475906957124,
+        "log_rv_mse": 0.7433646956610012,
+        "log_rv_r2": 0.28290670513619864,
+        "var99_breach_rate_pct": 1.3468013468013467,
+        "var99_breaches": 68,
+        "kupiec_p": 0.01866089503683277,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.003267957807044475,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.875,
+        "basel_yellow_zone_pct": 21.875,
+        "basel_red_zone_pct": 0.25,
+        "basel_mean_250d_breaches": 3.1639583333333334,
+        "es975_fz0_loss": -3.6486481522965146,
+        "es975_acerbi_z2": -0.13012498201527878,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.27443245002699596,
+          "Euro_Debt_2011": 0.39014401178016667,
+          "COVID_2020": 0.5637939902972872,
+          "Rate_Shock_2022": 0.41529876170024616
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.328148282476987,
+        "log_rv_mse": 0.739181872339974,
+        "log_rv_r2": 0.28694170245933814,
+        "var99_breach_rate_pct": 1.3071895424836601,
+        "var99_breaches": 66,
+        "kupiec_p": 0.03618716326174132,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.020930292554763197,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 80.95833333333333,
+        "basel_yellow_zone_pct": 19.041666666666668,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1308333333333334,
+        "es975_fz0_loss": -3.6789972420902295,
+        "es975_acerbi_z2": -0.14226941547719707,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3070805752470755,
+          "Euro_Debt_2011": 0.36435981761253383,
+          "COVID_2020": 0.4632570761185966,
+          "Rate_Shock_2022": 0.3895279954074914
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.33468974494245385,
+        "log_rv_mse": 0.6885063518341821,
+        "log_rv_r2": 0.33582628923154645,
+        "var99_breach_rate_pct": 1.1289364230540702,
+        "var99_breaches": 57,
+        "kupiec_p": 0.36695708706743724,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.06273382721229237,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 80.20833333333334,
+        "basel_yellow_zone_pct": 19.791666666666664,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.7583333333333333,
+        "es975_fz0_loss": -3.65518652355615,
+        "es975_acerbi_z2": -0.09039859355525026,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.22958434534888095,
+          "Euro_Debt_2011": 0.4375826142154957,
+          "COVID_2020": 0.9502496803506242,
+          "Rate_Shock_2022": 0.41742603824445884
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3246819891085796,
+        "log_rv_mse": 0.678015520420127,
+        "log_rv_r2": 0.34594636206857576,
+        "var99_breach_rate_pct": 1.1289364230540702,
+        "var99_breaches": 57,
+        "kupiec_p": 0.36695708706743724,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.06273382721229237,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.0,
+        "basel_yellow_zone_pct": 19.0,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.7583333333333333,
+        "es975_fz0_loss": -3.6685446282300385,
+        "es975_acerbi_z2": -0.07673220987770679,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.22230044639392643,
+          "Euro_Debt_2011": 0.45249005646770674,
+          "COVID_2020": 0.5842572843804409,
+          "Rate_Shock_2022": 0.4177470791543042
+        }
+      },
+      "SHAR": {
+        "qlike": 0.32476322976775923,
+        "log_rv_mse": 0.6680862679397902,
+        "log_rv_r2": 0.35552470284561255,
+        "var99_breach_rate_pct": 1.1883541295306002,
+        "var99_breaches": 60,
+        "kupiec_p": 0.1914509410157551,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.009556304057112275,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.39583333333333,
+        "basel_yellow_zone_pct": 21.604166666666664,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9145833333333333,
+        "es975_fz0_loss": -3.665722949896714,
+        "es975_acerbi_z2": -0.09585963233200534,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.20731998849658986,
+          "Euro_Debt_2011": 0.41808587526703717,
+          "COVID_2020": 0.949199376293413,
+          "Rate_Shock_2022": 0.39681297738813
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.3130617409624948,
+        "log_rv_mse": 0.6922531826646099,
+        "log_rv_r2": 0.33221187590095425,
+        "var99_breach_rate_pct": 1.227965933848287,
+        "var99_breaches": 62,
+        "kupiec_p": 0.11596034620925877,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.04102232567287656,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 71.83333333333334,
+        "basel_yellow_zone_pct": 28.166666666666668,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1647916666666664,
+        "es975_fz0_loss": -3.7293908877372086,
+        "es975_acerbi_z2": -0.09980319222686562,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6074623830970557,
+          "Euro_Debt_2011": 0.31972463674696155,
+          "COVID_2020": 0.587918954131515,
+          "Rate_Shock_2022": 0.32507597046238274
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.3128309995142667,
+        "log_rv_mse": 0.6936854626646984,
+        "log_rv_r2": 0.3308302143956042,
+        "var99_breach_rate_pct": 1.1883541295306002,
+        "var99_breaches": 60,
+        "kupiec_p": 0.1914509410157551,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.19069559790383972,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 75.1875,
+        "basel_yellow_zone_pct": 23.479166666666668,
+        "basel_red_zone_pct": 1.3333333333333335,
+        "basel_mean_250d_breaches": 3.06625,
+        "es975_fz0_loss": -3.7182184481183724,
+        "es975_acerbi_z2": -0.07718044170867477,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5777763156166984,
+          "Euro_Debt_2011": 0.3100102489084894,
+          "COVID_2020": 0.6516747235693398,
+          "Rate_Shock_2022": 0.3435527279827354
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.27581149984083014,
+        "log_rv_mse": 0.6003694248414551,
+        "log_rv_r2": 0.420848351410845,
+        "var99_breach_rate_pct": 0.9704892057833234,
+        "var99_breaches": 49,
+        "kupiec_p": 0.8322722967133652,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.24190740027675195,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 88.83333333333333,
+        "basel_yellow_zone_pct": 11.166666666666666,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.464166666666667,
+        "es975_fz0_loss": -3.762777525678607,
+        "es975_acerbi_z2": 0.021018787308557663,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.20090182642821847,
+          "Euro_Debt_2011": 0.30734241338577134,
+          "COVID_2020": 0.5513069752729824,
+          "Rate_Shock_2022": 0.3044969345339536
+        }
+      }
+    },
+    "EURUSD": {
+      "EWMA_RiskMetrics": {
+        "qlike": 1.3917532432667392,
+        "log_rv_mse": 1.0858516726865879,
+        "log_rv_r2": 0.0790386080317722,
+        "var99_breach_rate_pct": 1.6965490649701174,
+        "var99_breaches": 88,
+        "kupiec_p": 4.526817165340091e-06,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 2.5053333199687167e-05,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 59.923045767517216,
+        "basel_yellow_zone_pct": 34.48764682057513,
+        "basel_red_zone_pct": 5.5893074119076545,
+        "basel_mean_250d_breaches": 4.382138517618469,
+        "es975_fz0_loss": -4.238872569901991,
+        "es975_acerbi_z2": -0.3479935556850051,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.453661211680396,
+          "Euro_Debt_2011": 0.6822175876047311,
+          "COVID_2020": 1.432949326080091,
+          "Rate_Shock_2022": 0.8844611888629341
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.9280308218493732,
+        "log_rv_mse": 0.9792000416876219,
+        "log_rv_r2": 0.1694948250374254,
+        "var99_breach_rate_pct": 1.1952959321380374,
+        "var99_breaches": 62,
+        "kupiec_p": 0.17024015484703658,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.18396052058995194,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 75.90117456460105,
+        "basel_yellow_zone_pct": 23.30903199675982,
+        "basel_red_zone_pct": 0.7897934386391251,
+        "basel_mean_250d_breaches": 3.079384366140138,
+        "es975_fz0_loss": -4.223594390833147,
+        "es975_acerbi_z2": 0.021698717887597252,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.8300272814834369,
+          "Euro_Debt_2011": 0.5072940997948896,
+          "COVID_2020": 0.6641457230723677,
+          "Rate_Shock_2022": 0.3793863727205675
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.9406984848696732,
+        "log_rv_mse": 0.9720816771812566,
+        "log_rv_r2": 0.17553224161026115,
+        "var99_breach_rate_pct": 1.1181800655484866,
+        "var99_breaches": 58,
+        "kupiec_p": 0.4011750083719452,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.6465718194187605,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 78.55407047387605,
+        "basel_yellow_zone_pct": 20.65613608748481,
+        "basel_red_zone_pct": 0.7897934386391251,
+        "basel_mean_250d_breaches": 2.845686512758202,
+        "es975_fz0_loss": -4.204129974691646,
+        "es975_acerbi_z2": 0.009976143329575748,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.8651627792571606,
+          "Euro_Debt_2011": 0.49327916403349764,
+          "COVID_2020": 0.7398204656261748,
+          "Rate_Shock_2022": 0.3462190952758099
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.8716122869851157,
+        "log_rv_mse": 0.8458448512095159,
+        "log_rv_r2": 0.2825995749201039,
+        "var99_breach_rate_pct": 1.156737998843262,
+        "var99_breaches": 60,
+        "kupiec_p": 0.26831225120289315,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.061474173280093525,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 72.68124746861078,
+        "basel_yellow_zone_pct": 26.71121911705144,
+        "basel_red_zone_pct": 0.6075334143377886,
+        "basel_mean_250d_breaches": 3.005670311867153,
+        "es975_fz0_loss": -4.264845315045534,
+        "es975_acerbi_z2": -0.01705092001717534,
+        "crisis_qlike": {
+          "GFC_2008_2009": 2.241010916770086,
+          "Euro_Debt_2011": 0.2951027435938705,
+          "COVID_2020": 0.42220791407858876,
+          "Rate_Shock_2022": 0.2918913721391387
+        }
+      },
+      "HARQ": {
+        "qlike": 0.8282020938917688,
+        "log_rv_mse": 0.8496162263284657,
+        "log_rv_r2": 0.27940089597844997,
+        "var99_breach_rate_pct": 1.1760169654906496,
+        "var99_breaches": 61,
+        "kupiec_p": 0.21513923430437276,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.05695146284056041,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 72.68124746861078,
+        "basel_yellow_zone_pct": 25.7796678817335,
+        "basel_red_zone_pct": 1.539084649655731,
+        "basel_mean_250d_breaches": 3.056298096395302,
+        "es975_fz0_loss": -4.290512932118148,
+        "es975_acerbi_z2": 0.024440067301386592,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.8988464239957843,
+          "Euro_Debt_2011": 0.30355306464557696,
+          "COVID_2020": 0.4205073019497171,
+          "Rate_Shock_2022": 0.29205248681266305
+        }
+      },
+      "SHAR": {
+        "qlike": 0.8848499207937729,
+        "log_rv_mse": 0.8464288398568652,
+        "log_rv_r2": 0.28210426694104473,
+        "var99_breach_rate_pct": 1.1760169654906496,
+        "var99_breaches": 61,
+        "kupiec_p": 0.21513923430437276,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.05695146284056041,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 72.68124746861078,
+        "basel_yellow_zone_pct": 25.7796678817335,
+        "basel_red_zone_pct": 1.539084649655731,
+        "basel_mean_250d_breaches": 3.056298096395302,
+        "es975_fz0_loss": -4.263259422172713,
+        "es975_acerbi_z2": -0.011145847930553288,
+        "crisis_qlike": {
+          "GFC_2008_2009": 2.292446453381038,
+          "Euro_Debt_2011": 0.2953414848200147,
+          "COVID_2020": 0.42315880227220926,
+          "Rate_Shock_2022": 0.29193273567019834
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 1.1911963758078037,
+        "log_rv_mse": 0.8302224288899961,
+        "log_rv_r2": 0.2958496791168428,
+        "var99_breach_rate_pct": 1.2338538654328128,
+        "var99_breaches": 64,
+        "kupiec_p": 0.10245444742185383,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.13466870413898935,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 71.52693398136898,
+        "basel_yellow_zone_pct": 25.799918995544758,
+        "basel_red_zone_pct": 2.67314702308627,
+        "basel_mean_250d_breaches": 3.15289590927501,
+        "es975_fz0_loss": -4.279443314507789,
+        "es975_acerbi_z2": -0.12318619853516277,
+        "crisis_qlike": {
+          "GFC_2008_2009": 9.851233388521628,
+          "Euro_Debt_2011": 0.2939873957981088,
+          "COVID_2020": 0.2548548598872223,
+          "Rate_Shock_2022": 0.22634457078909248
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 1.1897948064488701,
+        "log_rv_mse": 0.8359427126683063,
+        "log_rv_r2": 0.2909980399441633,
+        "var99_breach_rate_pct": 1.2338538654328128,
+        "var99_breaches": 64,
+        "kupiec_p": 0.10245444742185383,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.04053261507365169,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 71.66869177804779,
+        "basel_yellow_zone_pct": 25.435398946942083,
+        "basel_red_zone_pct": 2.8959092750101254,
+        "basel_mean_250d_breaches": 3.153503442689348,
+        "es975_fz0_loss": -4.270303861220747,
+        "es975_acerbi_z2": -0.16661981983606577,
+        "crisis_qlike": {
+          "GFC_2008_2009": 10.845553832864658,
+          "Euro_Debt_2011": 0.30548969260942554,
+          "COVID_2020": 0.27118702156507346,
+          "Rate_Shock_2022": 0.22865600838258704
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.8027555212410624,
+        "log_rv_mse": 0.7540302981232103,
+        "log_rv_r2": 0.3604717749086108,
+        "var99_breach_rate_pct": 1.0025062656641603,
+        "var99_breaches": 52,
+        "kupiec_p": 0.9855321344341711,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.28552654925859255,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 85.64196030781693,
+        "basel_yellow_zone_pct": 14.35803969218307,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.587687322802754,
+        "es975_fz0_loss": -4.399624994377087,
+        "es975_acerbi_z2": -0.05014514157670025,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.3931376155198032,
+          "Euro_Debt_2011": 0.2815527215442834,
+          "COVID_2020": 0.2839719364405663,
+          "Rate_Shock_2022": 0.22819478246281144
+        }
+      }
+    },
+    "GBPUSD": {
+      "EWMA_RiskMetrics": {
+        "qlike": 4.506950863972716,
+        "log_rv_mse": 0.9408158959927109,
+        "log_rv_r2": 0.09910864104621919,
+        "var99_breach_rate_pct": 1.8849778803616082,
+        "var99_breaches": 98,
+        "kupiec_p": 1.109042813141059e-08,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 8.119614491874927e-08,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 45.81818181818182,
+        "basel_yellow_zone_pct": 51.73737373737374,
+        "basel_red_zone_pct": 2.4444444444444446,
+        "basel_mean_250d_breaches": 4.849292929292929,
+        "es975_fz0_loss": -4.169486349618313,
+        "es975_acerbi_z2": -0.5649773469631041,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.28415546403751346,
+          "Euro_Debt_2011": 0.7843742793070276,
+          "COVID_2020": 1.0826624659848492,
+          "Rate_Shock_2022": 1.2420088207687505
+        }
+      },
+      "GARCH_11": {
+        "qlike": 2.3573089128320306,
+        "log_rv_mse": 0.8659721434106158,
+        "log_rv_r2": 0.17077631828262352,
+        "var99_breach_rate_pct": 1.0771302173494903,
+        "var99_breaches": 56,
+        "kupiec_p": 0.5809146019015328,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.46660571304800635,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 82.38383838383838,
+        "basel_yellow_zone_pct": 17.616161616161616,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.782828282828283,
+        "es975_fz0_loss": -4.200027618697298,
+        "es975_acerbi_z2": -0.022731445257789362,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.45750251288525384,
+          "Euro_Debt_2011": 0.33141989594851795,
+          "COVID_2020": 0.5906818474823265,
+          "Rate_Shock_2022": 0.529092492915946
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 2.2806496805242595,
+        "log_rv_mse": 0.8639336196642154,
+        "log_rv_r2": 0.17272833507568208,
+        "var99_breach_rate_pct": 1.0771302173494903,
+        "var99_breaches": 56,
+        "kupiec_p": 0.5809146019015328,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.46660571304800635,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 80.28282828282828,
+        "basel_yellow_zone_pct": 19.717171717171716,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.782828282828283,
+        "es975_fz0_loss": -4.20110327823487,
+        "es975_acerbi_z2": -0.0388325734869035,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.459520328889275,
+          "Euro_Debt_2011": 0.3255897671552906,
+          "COVID_2020": 0.5661721132125205,
+          "Rate_Shock_2022": 0.5074468492375261
+        }
+      },
+      "HAR_RV": {
+        "qlike": 2.289537716460945,
+        "log_rv_mse": 0.7782783574286115,
+        "log_rv_r2": 0.2547487238952748,
+        "var99_breach_rate_pct": 1.0771302173494903,
+        "var99_breaches": 56,
+        "kupiec_p": 0.5809146019015328,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.46660571304800635,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.45454545454545,
+        "basel_yellow_zone_pct": 18.545454545454547,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.782828282828283,
+        "es975_fz0_loss": -4.262285396014147,
+        "es975_acerbi_z2": -0.09317150007009611,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30610446923954515,
+          "Euro_Debt_2011": 0.25511660177253537,
+          "COVID_2020": 0.4191965045387436,
+          "Rate_Shock_2022": 0.4225626080671888
+        }
+      },
+      "HARQ": {
+        "qlike": 2.3015224730729775,
+        "log_rv_mse": 0.7755230820289892,
+        "log_rv_r2": 0.2573870762122693,
+        "var99_breach_rate_pct": 1.1733025581842662,
+        "var99_breaches": 61,
+        "kupiec_p": 0.22157784544670256,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.22959663170292888,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 74.68686868686869,
+        "basel_yellow_zone_pct": 25.313131313131315,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.0323232323232325,
+        "es975_fz0_loss": -4.265179765838428,
+        "es975_acerbi_z2": -0.09912761263777026,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30633929911082275,
+          "Euro_Debt_2011": 0.2479208267023212,
+          "COVID_2020": 0.4322809028529521,
+          "Rate_Shock_2022": 0.42176670497294394
+        }
+      },
+      "SHAR": {
+        "qlike": 2.4438391828554265,
+        "log_rv_mse": 0.7777996734919365,
+        "log_rv_r2": 0.25520709436292677,
+        "var99_breach_rate_pct": 1.0963646855164455,
+        "var99_breaches": 57,
+        "kupiec_p": 0.49167252763315217,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.41961268440167554,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 76.52525252525253,
+        "basel_yellow_zone_pct": 23.474747474747478,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.83030303030303,
+        "es975_fz0_loss": -4.262831180351507,
+        "es975_acerbi_z2": -0.09166101454828035,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.30721297955588656,
+          "Euro_Debt_2011": 0.2628386398413347,
+          "COVID_2020": 0.4105490210295675,
+          "Rate_Shock_2022": 0.4220300037171862
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 1.963625869382245,
+        "log_rv_mse": 0.7297420413006285,
+        "log_rv_r2": 0.3012253491111053,
+        "var99_breach_rate_pct": 1.269474899019042,
+        "var99_breaches": 66,
+        "kupiec_p": 0.06085928943171537,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09483349925242757,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 76.38383838383838,
+        "basel_yellow_zone_pct": 23.17171717171717,
+        "basel_red_zone_pct": 0.4444444444444444,
+        "basel_mean_250d_breaches": 3.082222222222222,
+        "es975_fz0_loss": -4.353337307866294,
+        "es975_acerbi_z2": -0.09111431469063813,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.3100778816028213,
+          "Euro_Debt_2011": 0.2934500815544787,
+          "COVID_2020": 0.2792124812577494,
+          "Rate_Shock_2022": 0.32980534655132754
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 2.011462615902434,
+        "log_rv_mse": 0.7328338876554701,
+        "log_rv_r2": 0.2982647085903044,
+        "var99_breach_rate_pct": 1.2117714945181766,
+        "var99_breaches": 63,
+        "kupiec_p": 0.13746861815646239,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.04719101196894149,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.91919191919192,
+        "basel_yellow_zone_pct": 23.09090909090909,
+        "basel_red_zone_pct": 0.9898989898989898,
+        "basel_mean_250d_breaches": 2.91030303030303,
+        "es975_fz0_loss": -4.344397776784981,
+        "es975_acerbi_z2": -0.1314396894785972,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.2737109947673197,
+          "Euro_Debt_2011": 0.32356372633223657,
+          "COVID_2020": 0.2687022543830025,
+          "Rate_Shock_2022": 0.3393193468113739
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 2.167960745201476,
+        "log_rv_mse": 0.6670222444452127,
+        "log_rv_r2": 0.3612835637554913,
+        "var99_breach_rate_pct": 1.0001923446816696,
+        "var99_breaches": 52,
+        "kupiec_p": 0.9988878877822183,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8367322194048371,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 87.27272727272727,
+        "basel_yellow_zone_pct": 12.727272727272727,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.4913131313131314,
+        "es975_fz0_loss": -4.4135709526822895,
+        "es975_acerbi_z2": 0.009869237996106395,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3003710467592575,
+          "Euro_Debt_2011": 0.2396661893392915,
+          "COVID_2020": 0.2809328292551516,
+          "Rate_Shock_2022": 0.3242443162869778
+        }
+      }
+    },
+    "USDJPY": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.9374690536053506,
+        "log_rv_mse": 1.1794488532594058,
+        "log_rv_r2": 0.09713321977668521,
+        "var99_breach_rate_pct": 1.8122228648544438,
+        "var99_breaches": 94,
+        "kupiec_p": 1.3023076927964894e-07,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 8.683064192105405e-07,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 49.55447549615229,
+        "basel_yellow_zone_pct": 49.77723774807614,
+        "basel_red_zone_pct": 0.6682867557715675,
+        "basel_mean_250d_breaches": 4.605103280680438,
+        "es975_fz0_loss": -4.089292871701401,
+        "es975_acerbi_z2": -0.4662419995197642,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.4356939801291446,
+          "Euro_Debt_2011": 2.645749890055022,
+          "COVID_2020": 1.3468805061640943,
+          "Rate_Shock_2022": 1.25328536388566
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.6034452851871415,
+        "log_rv_mse": 1.1858351404654313,
+        "log_rv_r2": 0.09224452405126116,
+        "var99_breach_rate_pct": 1.156737998843262,
+        "var99_breaches": 60,
+        "kupiec_p": 0.26831225120289315,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5099349803683086,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 74.92912110166058,
+        "basel_yellow_zone_pct": 25.07087889833941,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9113001215066827,
+        "es975_fz0_loss": -4.09789462026878,
+        "es975_acerbi_z2": -0.08884830913517283,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.7856173048470807,
+          "Euro_Debt_2011": 1.6097324465251945,
+          "COVID_2020": 0.8238192036848314,
+          "Rate_Shock_2022": 0.624531863733583
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.6119346879842684,
+        "log_rv_mse": 1.1938424459315906,
+        "log_rv_r2": 0.08611494065769809,
+        "var99_breach_rate_pct": 1.156737998843262,
+        "var99_breaches": 60,
+        "kupiec_p": 0.26831225120289315,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.5099349803683086,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 72.76225192385581,
+        "basel_yellow_zone_pct": 27.237748076144186,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.9113001215066827,
+        "es975_fz0_loss": -4.096711971548491,
+        "es975_acerbi_z2": -0.07708003796355589,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.89586192478498,
+          "Euro_Debt_2011": 1.6052915281409192,
+          "COVID_2020": 0.8078716306918721,
+          "Rate_Shock_2022": 0.6396431221525732
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.5251456344007662,
+        "log_rv_mse": 1.0158728220727453,
+        "log_rv_r2": 0.2223504890046596,
+        "var99_breach_rate_pct": 1.3302486986697513,
+        "var99_breaches": 69,
+        "kupiec_p": 0.02287854833464842,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.045885485995848296,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 67.01093560145807,
+        "basel_yellow_zone_pct": 32.98906439854192,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.317334953422438,
+        "es975_fz0_loss": -4.194137778302103,
+        "es975_acerbi_z2": -0.1006527779995392,
+        "crisis_qlike": {
+          "GFC_2008_2009": 2.054189122805917,
+          "Euro_Debt_2011": 0.8059116202276563,
+          "COVID_2020": 0.6307746195270486,
+          "Rate_Shock_2022": 0.5098980587659027
+        }
+      },
+      "HARQ": {
+        "qlike": 0.5098177159431652,
+        "log_rv_mse": 1.0133221188465251,
+        "log_rv_r2": 0.22430304947627178,
+        "var99_breach_rate_pct": 1.2531328320802004,
+        "var99_breaches": 65,
+        "kupiec_p": 0.07792439523705175,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.2072125111541263,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 72.53948967193196,
+        "basel_yellow_zone_pct": 27.460510328068043,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1030781692993115,
+        "es975_fz0_loss": -4.225031992813941,
+        "es975_acerbi_z2": -0.06168997504024998,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.840810289897919,
+          "Euro_Debt_2011": 0.7923732862637685,
+          "COVID_2020": 0.5665355784500979,
+          "Rate_Shock_2022": 0.5065980778329289
+        }
+      },
+      "SHAR": {
+        "qlike": 0.5290086510783117,
+        "log_rv_mse": 1.014679311678129,
+        "log_rv_r2": 0.2232641198790909,
+        "var99_breach_rate_pct": 1.349527665317139,
+        "var99_breaches": 70,
+        "kupiec_p": 0.016304479619801637,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.05577153971296156,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 66.92993114621304,
+        "basel_yellow_zone_pct": 33.070068853786964,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.356217091940057,
+        "es975_fz0_loss": -4.187632902277341,
+        "es975_acerbi_z2": -0.1119066295613036,
+        "crisis_qlike": {
+          "GFC_2008_2009": 2.1216555627251346,
+          "Euro_Debt_2011": 0.7879219849122346,
+          "COVID_2020": 0.6374636354995808,
+          "Rate_Shock_2022": 0.5164476538200996
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.7718068242442495,
+        "log_rv_mse": 0.958007919739135,
+        "log_rv_r2": 0.2666460071303556,
+        "var99_breach_rate_pct": 1.1760169654906496,
+        "var99_breaches": 61,
+        "kupiec_p": 0.21513923430437276,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.440844253691587,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 74.60510328068044,
+        "basel_yellow_zone_pct": 25.394896719319565,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.8545970028351557,
+        "es975_fz0_loss": -4.231055342653376,
+        "es975_acerbi_z2": -0.17022872180623883,
+        "crisis_qlike": {
+          "GFC_2008_2009": 8.493603345569614,
+          "Euro_Debt_2011": 0.7623579737330085,
+          "COVID_2020": 0.4111192674092131,
+          "Rate_Shock_2022": 0.4394436053951953
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.7288361323305756,
+        "log_rv_mse": 0.9678960653195274,
+        "log_rv_r2": 0.25907664272945197,
+        "var99_breach_rate_pct": 1.1760169654906496,
+        "var99_breaches": 61,
+        "kupiec_p": 0.21513923430437276,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.20937318724846476,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.3843661401377,
+        "basel_yellow_zone_pct": 20.615633859862292,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.8545970028351557,
+        "es975_fz0_loss": -4.22325855304793,
+        "es975_acerbi_z2": -0.12784390559988368,
+        "crisis_qlike": {
+          "GFC_2008_2009": 7.4660653325391735,
+          "Euro_Debt_2011": 0.7494468092078642,
+          "COVID_2020": 0.4289124817211519,
+          "Rate_Shock_2022": 0.45207942578320925
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.45593177734827334,
+        "log_rv_mse": 0.8917155369440593,
+        "log_rv_r2": 0.31739275213936324,
+        "var99_breach_rate_pct": 1.0217852323115482,
+        "var99_breaches": 53,
+        "kupiec_p": 0.8751441223451772,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8426812713706152,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 84.4066423653301,
+        "basel_yellow_zone_pct": 15.593357634669907,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.495544754961523,
+        "es975_fz0_loss": -4.345637159623862,
+        "es975_acerbi_z2": -0.007195080600305381,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.402858425724076,
+          "Euro_Debt_2011": 0.8170701416464047,
+          "COVID_2020": 0.40357693609995765,
+          "Rate_Shock_2022": 0.43793276091352973
+        }
+      }
+    },
+    "GOLD": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.6092102062509765,
+        "log_rv_mse": 1.8996312152615733,
+        "log_rv_r2": -0.03653663703846499,
+        "var99_breach_rate_pct": 2.285827867223216,
+        "var99_breaches": 115,
+        "kupiec_p": 4.218847493575595e-15,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 3.8413716652030416e-14,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 23.316603931409453,
+        "basel_yellow_zone_pct": 74.27854454203262,
+        "basel_red_zone_pct": 2.4048515265579256,
+        "basel_mean_250d_breaches": 5.681095775826014,
+        "es975_fz0_loss": -3.41285291444119,
+        "es975_acerbi_z2": -0.6633659577283477,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5870769819542652,
+          "Euro_Debt_2011": 0.5986065265849049,
+          "COVID_2020": 0.628991334102214,
+          "Rate_Shock_2022": 0.38471757523301264
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.6118109033725315,
+        "log_rv_mse": 1.8057289902937659,
+        "log_rv_r2": 0.01470125360925112,
+        "var99_breach_rate_pct": 1.3317431922083085,
+        "var99_breaches": 67,
+        "kupiec_p": 0.02440690398142742,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.04698876565528498,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 73.83939774153075,
+        "basel_yellow_zone_pct": 26.16060225846926,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.223546633207863,
+        "es975_fz0_loss": -3.4645945981163924,
+        "es975_acerbi_z2": -0.0771693966811382,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6300034205426274,
+          "Euro_Debt_2011": 0.5672687671940789,
+          "COVID_2020": 0.8109289080007541,
+          "Rate_Shock_2022": 0.34461308250736156
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.6120887015966328,
+        "log_rv_mse": 1.8076384341709428,
+        "log_rv_r2": 0.013659362678442144,
+        "var99_breach_rate_pct": 1.3317431922083085,
+        "var99_breaches": 67,
+        "kupiec_p": 0.02440690398142742,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.04698876565528498,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 73.83939774153075,
+        "basel_yellow_zone_pct": 26.16060225846926,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.223546633207863,
+        "es975_fz0_loss": -3.4653136472458406,
+        "es975_acerbi_z2": -0.06532278282891668,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6193491443092904,
+          "Euro_Debt_2011": 0.5675963996400988,
+          "COVID_2020": 0.7956790919070581,
+          "Rate_Shock_2022": 0.34462006218426805
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.6083129072504392,
+        "log_rv_mse": 1.6639116068371687,
+        "log_rv_r2": 0.09208412273706468,
+        "var99_breach_rate_pct": 1.2522361359570662,
+        "var99_breaches": 63,
+        "kupiec_p": 0.08359165090910936,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.21794423488856873,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 76.7043078209954,
+        "basel_yellow_zone_pct": 23.2956921790046,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.982643245503973,
+        "es975_fz0_loss": -3.4614482434325136,
+        "es975_acerbi_z2": -0.06899122110857925,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6439489156479024,
+          "Euro_Debt_2011": 0.470061924114273,
+          "COVID_2020": 0.651061982266693,
+          "Rate_Shock_2022": 0.28838233661032464
+        }
+      },
+      "HARQ": {
+        "qlike": 0.5834683368667315,
+        "log_rv_mse": 1.6525780369696885,
+        "log_rv_r2": 0.09826830222500849,
+        "var99_breach_rate_pct": 1.2323593718942556,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10995672163606196,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.2694270728924073,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 82.53868674194898,
+        "basel_yellow_zone_pct": 17.461313258051025,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.007319113341698,
+        "es975_fz0_loss": -3.4821060362630187,
+        "es975_acerbi_z2": -0.038987600671469336,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6059849779794998,
+          "Euro_Debt_2011": 0.45746059554553065,
+          "COVID_2020": 0.5890783664058507,
+          "Rate_Shock_2022": 0.2842701282761162
+        }
+      },
+      "SHAR": {
+        "qlike": 0.6097542084828241,
+        "log_rv_mse": 1.66457046943696,
+        "log_rv_r2": 0.09172461336599758,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.17332714068557453,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 76.41154328732748,
+        "basel_yellow_zone_pct": 23.588456712672524,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.034922626516102,
+        "es975_fz0_loss": -3.460298069869664,
+        "es975_acerbi_z2": -0.06741699889087016,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6505043300571234,
+          "Euro_Debt_2011": 0.456063682259825,
+          "COVID_2020": 0.6471375864595678,
+          "Rate_Shock_2022": 0.2903524166964101
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.6945599817155316,
+        "log_rv_mse": 1.6442681343000578,
+        "log_rv_r2": 0.10280261314709438,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09383085073002251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 75.99330823923044,
+        "basel_yellow_zone_pct": 23.191133416980342,
+        "basel_red_zone_pct": 0.8155583437892095,
+        "basel_mean_250d_breaches": 2.9903805938937684,
+        "es975_fz0_loss": -3.4523875444372605,
+        "es975_acerbi_z2": -0.15740518134589165,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.0800768475187805,
+          "Euro_Debt_2011": 0.3973922510955035,
+          "COVID_2020": 0.4801290291038282,
+          "Rate_Shock_2022": 0.2908883401753123
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.7017948465124049,
+        "log_rv_mse": 1.632049355206277,
+        "log_rv_r2": 0.10946980838416553,
+        "var99_breach_rate_pct": 1.2721129000198768,
+        "var99_breaches": 64,
+        "kupiec_p": 0.0626955529766593,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.09383085073002251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 81.74404015056462,
+        "basel_yellow_zone_pct": 18.25595984943538,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.005018820577164,
+        "es975_fz0_loss": -3.450710255847942,
+        "es975_acerbi_z2": -0.1390709440927136,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.2063574550064429,
+          "Euro_Debt_2011": 0.4110782439168784,
+          "COVID_2020": 0.49677294044109466,
+          "Rate_Shock_2022": 0.29511266600738056
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.5656402439338225,
+        "log_rv_mse": 1.640842226753491,
+        "log_rv_r2": 0.10467196476576324,
+        "var99_breach_rate_pct": 1.0932220234545815,
+        "var99_breaches": 55,
+        "kupiec_p": 0.5126555879156087,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.7209639516629152,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 86.01003764115433,
+        "basel_yellow_zone_pct": 13.98996235884567,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.609159347553325,
+        "es975_fz0_loss": -3.4984088691487703,
+        "es975_acerbi_z2": -0.07954446928066683,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5633426299490158,
+          "Euro_Debt_2011": 0.4193864935787864,
+          "COVID_2020": 0.4792776075012114,
+          "Rate_Shock_2022": 0.26180013160698257
+        }
+      }
+    },
+    "WTI_CRUDE": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.31269285417495296,
+        "log_rv_mse": 0.5586641334188543,
+        "log_rv_r2": 0.4485333813697985,
+        "var99_breach_rate_pct": 1.948697554185723,
+        "var99_breaches": 98,
+        "kupiec_p": 2.183939806776891e-09,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 6.747983949395575e-09,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 50.020920502092046,
+        "basel_yellow_zone_pct": 44.9581589958159,
+        "basel_red_zone_pct": 5.02092050209205,
+        "basel_mean_250d_breaches": 4.937029288702929,
+        "es975_fz0_loss": -2.7658835284218317,
+        "es975_acerbi_z2": -0.5954845007921079,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.39973109819241165,
+          "Euro_Debt_2011": 0.2594443843530791,
+          "COVID_2020": 1.4686808811490621,
+          "Rate_Shock_2022": 0.35477791864123553
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.3069155915427395,
+        "log_rv_mse": 0.5872035295039775,
+        "log_rv_r2": 0.4203616708279101,
+        "var99_breach_rate_pct": 1.212964804136011,
+        "var99_breaches": 61,
+        "kupiec_p": 0.14189342400054084,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.04486982498214109,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 73.72384937238495,
+        "basel_yellow_zone_pct": 26.276150627615063,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.049163179916318,
+        "es975_fz0_loss": -2.8066259039449744,
+        "es975_acerbi_z2": -0.14785997054464017,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.49244776677560953,
+          "Euro_Debt_2011": 0.24048394244003968,
+          "COVID_2020": 1.3773809096230607,
+          "Rate_Shock_2022": 0.30285992164372294
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.305152822111909,
+        "log_rv_mse": 0.5795571217801004,
+        "log_rv_r2": 0.4279095665310926,
+        "var99_breach_rate_pct": 1.292503479817061,
+        "var99_breaches": 65,
+        "kupiec_p": 0.04606988649286914,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.024193690481681962,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 75.4602510460251,
+        "basel_yellow_zone_pct": 24.539748953974897,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.211297071129707,
+        "es975_fz0_loss": -2.815620861500418,
+        "es975_acerbi_z2": -0.16858157331776957,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.47100056593537976,
+          "Euro_Debt_2011": 0.2215598379421245,
+          "COVID_2020": 1.1640521539283464,
+          "Rate_Shock_2022": 0.3997625204220133
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.26602252407142096,
+        "log_rv_mse": 0.5039401600289687,
+        "log_rv_r2": 0.5025523218352378,
+        "var99_breach_rate_pct": 1.2328494730562736,
+        "var99_breaches": 62,
+        "kupiec_p": 0.10930421641776555,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.03951249506535681,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.26359832635983,
+        "basel_yellow_zone_pct": 21.736401673640167,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.146652719665272,
+        "es975_fz0_loss": -2.853729368325508,
+        "es975_acerbi_z2": -0.1376433651098894,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.35549349112055695,
+          "Euro_Debt_2011": 0.2298432658026882,
+          "COVID_2020": 1.2855597322837056,
+          "Rate_Shock_2022": 0.2009785997606689
+        }
+      },
+      "HARQ": {
+        "qlike": 0.26305103881464104,
+        "log_rv_mse": 0.4999989301339064,
+        "log_rv_r2": 0.5064427751388594,
+        "var99_breach_rate_pct": 1.332272817657586,
+        "var99_breaches": 67,
+        "kupiec_p": 0.02421845184808946,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.015976746633041494,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 71.31799163179916,
+        "basel_yellow_zone_pct": 28.682008368200833,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.4081589958158998,
+        "es975_fz0_loss": -2.8578347564755333,
+        "es975_acerbi_z2": -0.1055134159075597,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3698698089483484,
+          "Euro_Debt_2011": 0.22863424989505834,
+          "COVID_2020": 1.1405796373346564,
+          "Rate_Shock_2022": 0.19874647723826624
+        }
+      },
+      "SHAR": {
+        "qlike": 0.26099178738368706,
+        "log_rv_mse": 0.4941884193948936,
+        "log_rv_r2": 0.5121784265223632,
+        "var99_breach_rate_pct": 1.2726188108967984,
+        "var99_breaches": 64,
+        "kupiec_p": 0.06227926938136519,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.029005245218776454,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 78.34728033472803,
+        "basel_yellow_zone_pct": 21.652719665271967,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.2060669456066946,
+        "es975_fz0_loss": -2.8562790236818194,
+        "es975_acerbi_z2": -0.1653439377400756,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3615924137246494,
+          "Euro_Debt_2011": 0.2082735388741749,
+          "COVID_2020": 1.208070794892489,
+          "Rate_Shock_2022": 0.2099839185336023
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.28988794075011537,
+        "log_rv_mse": 0.5361523207863456,
+        "log_rv_r2": 0.470755164457453,
+        "var99_breach_rate_pct": 1.4118114933386359,
+        "var99_breaches": 71,
+        "kupiec_p": 0.005714103818700855,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.0015219825614912752,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 70.23012552301256,
+        "basel_yellow_zone_pct": 25.815899581589957,
+        "basel_red_zone_pct": 3.95397489539749,
+        "basel_mean_250d_breaches": 3.533682008368201,
+        "es975_fz0_loss": -2.8364398725725533,
+        "es975_acerbi_z2": -0.18471145215906026,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.7987199245589872,
+          "Euro_Debt_2011": 0.21601660805151482,
+          "COVID_2020": 1.5523636777721783,
+          "Rate_Shock_2022": 0.2005561238511412
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.28466917543727993,
+        "log_rv_mse": 0.5317629336069916,
+        "log_rv_r2": 0.4750880012387294,
+        "var99_breach_rate_pct": 1.3521574865778485,
+        "var99_breaches": 68,
+        "kupiec_p": 0.017213541564184087,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.01265572780098545,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 65.18828451882845,
+        "basel_yellow_zone_pct": 34.41422594142259,
+        "basel_red_zone_pct": 0.39748953974895396,
+        "basel_mean_250d_breaches": 3.3682008368200838,
+        "es975_fz0_loss": -2.8432148836400764,
+        "es975_acerbi_z2": -0.21726248591134856,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6420654510764064,
+          "Euro_Debt_2011": 0.21098916868232312,
+          "COVID_2020": 1.5467865895018815,
+          "Rate_Shock_2022": 0.20173890074498294
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.24771747877675399,
+        "log_rv_mse": 0.46692423468741084,
+        "log_rv_r2": 0.5390913547934757,
+        "var99_breach_rate_pct": 1.0340027838536487,
+        "var99_breaches": 52,
+        "kupiec_p": 0.8095501295859504,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.05819924960450251,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 87.05020920502092,
+        "basel_yellow_zone_pct": 12.94979079497908,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.594560669456067,
+        "es975_fz0_loss": -2.859502428064923,
+        "es975_acerbi_z2": -0.04693301954410267,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.3349018943565862,
+          "Euro_Debt_2011": 0.17055208090204219,
+          "COVID_2020": 1.0695381402618505,
+          "Rate_Shock_2022": 0.20529600990148072
+        }
+      }
+    },
+    "US10Y_YIELD": {
+      "EWMA_RiskMetrics": {
+        "qlike": 0.3850414106632825,
+        "log_rv_mse": 1.0064574402728228,
+        "log_rv_r2": 0.3815505063275698,
+        "var99_breach_rate_pct": 1.6706443914081146,
+        "var99_breaches": 84,
+        "kupiec_p": 1.3016303284985042e-05,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 1.3952960791208113e-05,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 62.12596777568529,
+        "basel_yellow_zone_pct": 36.597614563716256,
+        "basel_red_zone_pct": 1.2764176605984516,
+        "basel_mean_250d_breaches": 4.195647625026156,
+        "es975_fz0_loss": -2.941274866866186,
+        "es975_acerbi_z2": -0.379854874886274,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6198119757181704,
+          "Euro_Debt_2011": 0.3622877986101984,
+          "COVID_2020": 1.3449330021995825,
+          "Rate_Shock_2022": 0.310397590803109
+        }
+      },
+      "GARCH_11": {
+        "qlike": 0.3984351439184059,
+        "log_rv_mse": 1.0047510299364057,
+        "log_rv_r2": 0.3825990639379825,
+        "var99_breach_rate_pct": 1.3922036595067622,
+        "var99_breaches": 70,
+        "kupiec_p": 0.00832343780549627,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.02006289880505885,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 77.02448210922788,
+        "basel_yellow_zone_pct": 21.720025109855616,
+        "basel_red_zone_pct": 1.2554927809165097,
+        "basel_mean_250d_breaches": 3.546348608495501,
+        "es975_fz0_loss": -2.9349408300825317,
+        "es975_acerbi_z2": -0.10937085536165192,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6593053742812904,
+          "Euro_Debt_2011": 0.34677724376371655,
+          "COVID_2020": 1.718934517324896,
+          "Rate_Shock_2022": 0.30873260594597074
+        }
+      },
+      "GJR_GARCH": {
+        "qlike": 0.3870565257879259,
+        "log_rv_mse": 0.9907148634753621,
+        "log_rv_r2": 0.3912240287835713,
+        "var99_breach_rate_pct": 1.2529832935560858,
+        "var99_breaches": 63,
+        "kupiec_p": 0.08280451375868936,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.1134044821365594,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 79.40991839296923,
+        "basel_yellow_zone_pct": 20.59008160703076,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.181000209248797,
+        "es975_fz0_loss": -2.967898109739937,
+        "es975_acerbi_z2": -0.1010755089725317,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.6134796871261986,
+          "Euro_Debt_2011": 0.34136095550837436,
+          "COVID_2020": 1.3557892131779055,
+          "Rate_Shock_2022": 0.30705348035087826
+        }
+      },
+      "HAR_RV": {
+        "qlike": 0.3810458368654018,
+        "log_rv_mse": 0.9438831684796033,
+        "log_rv_r2": 0.42000123972067527,
+        "var99_breach_rate_pct": 1.2728719172633254,
+        "var99_breaches": 64,
+        "kupiec_p": 0.062071944323436656,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.006194033890139727,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 80.60263653483992,
+        "basel_yellow_zone_pct": 19.397363465160076,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1899979075120317,
+        "es975_fz0_loss": -2.960951675026803,
+        "es975_acerbi_z2": -0.07964570952075745,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5130975902505732,
+          "Euro_Debt_2011": 0.385240208225563,
+          "COVID_2020": 1.5994119717990996,
+          "Rate_Shock_2022": 0.29461445036851813
+        }
+      },
+      "HARQ": {
+        "qlike": 0.3722523004383869,
+        "log_rv_mse": 0.9334621108502108,
+        "log_rv_r2": 0.4264047870109431,
+        "var99_breach_rate_pct": 1.2728719172633254,
+        "var99_breaches": 64,
+        "kupiec_p": 0.062071944323436656,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.006194033890139727,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 81.6907302783009,
+        "basel_yellow_zone_pct": 18.3092697216991,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.231219920485457,
+        "es975_fz0_loss": -2.967176273557309,
+        "es975_acerbi_z2": -0.09291145457248517,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.48807841870230595,
+          "Euro_Debt_2011": 0.3762840364582913,
+          "COVID_2020": 1.4901276643719097,
+          "Rate_Shock_2022": 0.2875668198023891
+        }
+      },
+      "SHAR": {
+        "qlike": 0.3744768539274749,
+        "log_rv_mse": 0.9363095956703563,
+        "log_rv_r2": 0.4246550602219181,
+        "var99_breach_rate_pct": 1.2728719172633254,
+        "var99_breaches": 64,
+        "kupiec_p": 0.062071944323436656,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.006194033890139727,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 81.6907302783009,
+        "basel_yellow_zone_pct": 18.3092697216991,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 3.1899979075120317,
+        "es975_fz0_loss": -2.970093925973441,
+        "es975_acerbi_z2": -0.11574106522584282,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.5025782304198112,
+          "Euro_Debt_2011": 0.37854932654445905,
+          "COVID_2020": 1.381112858025562,
+          "Rate_Shock_2022": 0.29127249313445036
+        }
+      },
+      "LightGBM_QLIKE": {
+        "qlike": 0.4785342867482841,
+        "log_rv_mse": 1.0480238879073127,
+        "log_rv_r2": 0.3560086925710503,
+        "var99_breach_rate_pct": 1.3922036595067622,
+        "var99_breaches": 70,
+        "kupiec_p": 0.00832343780549627,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.00038118535051467894,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 68.0267838459929,
+        "basel_yellow_zone_pct": 27.851014856664573,
+        "basel_red_zone_pct": 4.12220129734254,
+        "basel_mean_250d_breaches": 3.5754341912534002,
+        "es975_fz0_loss": -2.9130699678257663,
+        "es975_acerbi_z2": -0.17445638635801197,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.9243994525182586,
+          "Euro_Debt_2011": 0.37093471611058476,
+          "COVID_2020": 5.697867831171338,
+          "Rate_Shock_2022": 0.37242713279481127
+        }
+      },
+      "CatBoost_QLIKE": {
+        "qlike": 0.5089454266675432,
+        "log_rv_mse": 1.0565580499781906,
+        "log_rv_r2": 0.35076460772408224,
+        "var99_breach_rate_pct": 1.4120922832140015,
+        "var99_breaches": 71,
+        "kupiec_p": 0.005687746979388231,
+        "kupiec_pass_05": false,
+        "christoffersen_p_cc": 0.00030543594217169456,
+        "christoffersen_pass_05": false,
+        "basel_green_zone_pct": 67.31533793680686,
+        "basel_yellow_zone_pct": 28.83448420171584,
+        "basel_red_zone_pct": 3.850177861477296,
+        "basel_mean_250d_breaches": 3.6419753086419755,
+        "es975_fz0_loss": -2.887129759390826,
+        "es975_acerbi_z2": -0.18089772231142298,
+        "crisis_qlike": {
+          "GFC_2008_2009": 1.0287855338207565,
+          "Euro_Debt_2011": 0.36350615493975746,
+          "COVID_2020": 6.853237007546026,
+          "Rate_Shock_2022": 0.37885266493587705
+        }
+      },
+      "BW_VOLRISK_PRISM": {
+        "qlike": 0.33644328430168313,
+        "log_rv_mse": 0.885312531806556,
+        "log_rv_r2": 0.4559918133356896,
+        "var99_breach_rate_pct": 1.0540970564836913,
+        "var99_breaches": 53,
+        "kupiec_p": 0.7023422332538398,
+        "kupiec_pass_05": true,
+        "christoffersen_p_cc": 0.8044928334918541,
+        "christoffersen_pass_05": true,
+        "basel_green_zone_pct": 90.37455534630676,
+        "basel_yellow_zone_pct": 9.625444653693242,
+        "basel_red_zone_pct": 0.0,
+        "basel_mean_250d_breaches": 2.6411383134546975,
+        "es975_fz0_loss": -3.0021433429915594,
+        "es975_acerbi_z2": -0.04507799201087637,
+        "crisis_qlike": {
+          "GFC_2008_2009": 0.4593639962046031,
+          "Euro_Debt_2011": 0.3409285155900043,
+          "COVID_2020": 0.6152105825880501,
+          "Rate_Shock_2022": 0.2722093992340721
+        }
+      }
+    }
+  },
+  "per_asset_meta": {
+    "SP500": {
+      "ticker": "^GSPC",
+      "asset_class": "US_Equity",
+      "n_total_days": 6538,
+      "n_oos_days": 5031,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.6324990230957468,
+        "HARQ": 0.023888130591161478,
+        "SHAR": 0.007734817805911271,
+        "GJR_GARCH": 0.08602721382770985,
+        "LightGBM_QLIKE": 0.17502501698080977,
+        "CatBoost_QLIKE": 0.07482579769865355
+      }
+    },
+    "NASDAQ": {
+      "ticker": "^IXIC",
+      "asset_class": "US_Equity",
+      "n_total_days": 6538,
+      "n_oos_days": 5031,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5745767098060701,
+        "HARQ": 0.04404131831749961,
+        "SHAR": 0.011649020153678505,
+        "GJR_GARCH": 0.04130002534529735,
+        "LightGBM_QLIKE": 0.27614628156863635,
+        "CatBoost_QLIKE": 0.05228664480880914
+      }
+    },
+    "DOWJONES": {
+      "ticker": "^DJI",
+      "asset_class": "US_Equity",
+      "n_total_days": 6538,
+      "n_oos_days": 5031,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.6950428913124265,
+        "HARQ": 0.04678450281465981,
+        "SHAR": 0.01605325002015276,
+        "GJR_GARCH": 0.06545927189153415,
+        "LightGBM_QLIKE": 0.1331970991786112,
+        "CatBoost_QLIKE": 0.04346298478261926
+      }
+    },
+    "RUSSELL2000": {
+      "ticker": "^RUT",
+      "asset_class": "US_Equity",
+      "n_total_days": 6538,
+      "n_oos_days": 5031,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5667026275420376,
+        "HARQ": 0.05623877587342199,
+        "SHAR": 0.029811525578751587,
+        "GJR_GARCH": 0.11992896266890027,
+        "LightGBM_QLIKE": 0.18991376208301636,
+        "CatBoost_QLIKE": 0.037404346253878284
+      }
+    },
+    "FTSE100": {
+      "ticker": "^FTSE",
+      "asset_class": "EU_Equity",
+      "n_total_days": 6566,
+      "n_oos_days": 5051,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5621316499298403,
+        "HARQ": 0.08222028105679054,
+        "SHAR": 0.018979742808485363,
+        "GJR_GARCH": 0.11051547109588103,
+        "LightGBM_QLIKE": 0.17112420122208002,
+        "CatBoost_QLIKE": 0.0550286538869283
+      }
+    },
+    "DAX": {
+      "ticker": "^GDAXI",
+      "asset_class": "EU_Equity",
+      "n_total_days": 6600,
+      "n_oos_days": 5074,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-30",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.4232416178565888,
+        "HARQ": 0.01829850986438052,
+        "SHAR": 0.017686363701378646,
+        "GJR_GARCH": 0.12154302665449272,
+        "LightGBM_QLIKE": 0.36532235212392306,
+        "CatBoost_QLIKE": 0.05390812979923664
+      }
+    },
+    "CAC40": {
+      "ticker": "^FCHI",
+      "asset_class": "EU_Equity",
+      "n_total_days": 6644,
+      "n_oos_days": 5113,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5305620913369727,
+        "HARQ": 0.029670841596357314,
+        "SHAR": 0.012878024847427866,
+        "GJR_GARCH": 0.07750531805974306,
+        "LightGBM_QLIKE": 0.19718821111401083,
+        "CatBoost_QLIKE": 0.15219551304548995
+      }
+    },
+    "SMI": {
+      "ticker": "^SSMI",
+      "asset_class": "EU_Equity",
+      "n_total_days": 6525,
+      "n_oos_days": 5014,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-30",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.6614246111503823,
+        "HARQ": 0.011592591368055263,
+        "SHAR": 0.0008532121099927023,
+        "GJR_GARCH": 0.10368321753525953,
+        "LightGBM_QLIKE": 0.12802708178094538,
+        "CatBoost_QLIKE": 0.0944192860553678
+      }
+    },
+    "NIKKEI225": {
+      "ticker": "^N225",
+      "asset_class": "APAC_Equity",
+      "n_total_days": 6368,
+      "n_oos_days": 4893,
+      "oos_start": "2006-01-04",
+      "oos_end": "2025-12-30",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.47205314100316415,
+        "HARQ": 0.009766491170732602,
+        "SHAR": 0.022589158499186506,
+        "GJR_GARCH": 0.0985592543553083,
+        "LightGBM_QLIKE": 0.321371578060603,
+        "CatBoost_QLIKE": 0.07566037691100991
+      }
+    },
+    "HANGSENG": {
+      "ticker": "^HSI",
+      "asset_class": "APAC_Equity",
+      "n_total_days": 6405,
+      "n_oos_days": 4925,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5516675129258335,
+        "HARQ": 0.029260970539862777,
+        "SHAR": 0.03693099334606973,
+        "GJR_GARCH": 0.07047323515763455,
+        "LightGBM_QLIKE": 0.09677672096535818,
+        "CatBoost_QLIKE": 0.2148905670652343
+      }
+    },
+    "ASX200": {
+      "ticker": "^AXJO",
+      "asset_class": "APAC_Equity",
+      "n_total_days": 6568,
+      "n_oos_days": 5049,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-30",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.7062512712300123,
+        "HARQ": 0.012871367466670676,
+        "SHAR": 0.027644320053352517,
+        "GJR_GARCH": 0.14889392320857092,
+        "LightGBM_QLIKE": 0.05136472795239902,
+        "CatBoost_QLIKE": 0.05297439008898334
+      }
+    },
+    "EURUSD": {
+      "ticker": "EURUSD=X",
+      "asset_class": "FX",
+      "n_total_days": 5729,
+      "n_oos_days": 5187,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.2974494259258446,
+        "HARQ": 0.043772324745993525,
+        "SHAR": 0.01346962947306792,
+        "GJR_GARCH": 0.13115322729290035,
+        "LightGBM_QLIKE": 0.3224532075179115,
+        "CatBoost_QLIKE": 0.19170218504427927
+      }
+    },
+    "GBPUSD": {
+      "ticker": "GBPUSD=X",
+      "asset_class": "FX",
+      "n_total_days": 5741,
+      "n_oos_days": 5199,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.29363681579893597,
+        "HARQ": 0.0721233588771184,
+        "SHAR": 0.04265877752447141,
+        "GJR_GARCH": 0.09057690709930306,
+        "LightGBM_QLIKE": 0.4301304935361033,
+        "CatBoost_QLIKE": 0.07087364716407092
+      }
+    },
+    "USDJPY": {
+      "ticker": "JPY=X",
+      "asset_class": "FX",
+      "n_total_days": 6749,
+      "n_oos_days": 5187,
+      "oos_start": "2006-01-02",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5169284247878516,
+        "HARQ": 0.0673883614889354,
+        "SHAR": 0.02280424383634875,
+        "GJR_GARCH": 0.041818189441570536,
+        "LightGBM_QLIKE": 0.16022656139611816,
+        "CatBoost_QLIKE": 0.19083421904916667
+      }
+    },
+    "GOLD": {
+      "ticker": "GC=F",
+      "asset_class": "Commodity",
+      "n_total_days": 6358,
+      "n_oos_days": 5031,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.4032529540680701,
+        "HARQ": 0.12083552796293445,
+        "SHAR": 0.021302965605496552,
+        "GJR_GARCH": 0.2500566662717672,
+        "LightGBM_QLIKE": 0.1615206544414693,
+        "CatBoost_QLIKE": 0.043031231650263874
+      }
+    },
+    "WTI_CRUDE": {
+      "ticker": "CL=F",
+      "asset_class": "Commodity",
+      "n_total_days": 6364,
+      "n_oos_days": 5029,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.6539664162135935,
+        "HARQ": 0.04718313744318749,
+        "SHAR": 0.12320043209990583,
+        "GJR_GARCH": 0.05095375169167415,
+        "LightGBM_QLIKE": 0.10766350681148275,
+        "CatBoost_QLIKE": 0.017032755740156676
+      }
+    },
+    "US10Y_YIELD": {
+      "ticker": "^TNX",
+      "asset_class": "Rates",
+      "n_total_days": 6532,
+      "n_oos_days": 5028,
+      "oos_start": "2006-01-03",
+      "oos_end": "2025-12-31",
+      "prism_weights": {
+        "Rough_HARQ_Spillover_Ridge": 0.5741240883741989,
+        "HARQ": 0.09216371899001784,
+        "SHAR": 0.010582563973411514,
+        "GJR_GARCH": 0.07907502175015121,
+        "LightGBM_QLIKE": 0.19993193683608101,
+        "CatBoost_QLIKE": 0.0441226700761452
+      }
+    }
+  },
+  "op16_hostile_future_corruption_audit": {
+    "cutoff_date": "2018-01-01",
+    "corrupt_scale_x": 10.0,
+    "audited_assets": [
+      "SP500",
+      "FTSE100",
+      "EURUSD",
+      "WTI_CRUDE"
+    ],
+    "total_pre_cutoff_asset_days": 12173,
+    "max_abs_drift_overall": 0.0,
+    "max_abs_drift_by_model": {
+      "EWMA_RiskMetrics": 0.0,
+      "GARCH_11": 0.0,
+      "GJR_GARCH": 0.0,
+      "HAR_RV": 0.0,
+      "HARQ": 0.0,
+      "SHAR": 0.0,
+      "LightGBM_QLIKE": 0.0,
+      "CatBoost_QLIKE": 0.0,
+      "BW_VOLRISK_PRISM": 0.0
+    },
+    "max_abs_drift_by_asset": {
+      "SP500": 0.0,
+      "FTSE100": 0.0,
+      "EURUSD": 0.0,
+      "WTI_CRUDE": 0.0
+    },
+    "exact_zero_invariance_pass": true
+  },
+  "total_runtime_sec": 203.20502564000003
+}

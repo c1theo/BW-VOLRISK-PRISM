@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "BW-VOLRISK-PRISM: 20-Year Zero-Lookahead Multi-Asset Rough Volatility Forecasting, Causal Systemic Spillover Stacking, and Adaptive Conformal Basel III FRTB Capital Calibration Across 17 Global Benchmarks (2006-2025)"
+message: "If you use this benchmark or codebase, please cite it as below."
+type: software
+authors:
+  - family-names: Aslam
+    given-names: Deen
+    affiliation: "BespokeWorks AI Ltd"
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd"
+date-released: "2026-12-26"
+license: MIT
+url: "https://bespokeworks.ai"
+repository-code: "https://github.com/c1theo/BW-VOLRISK-PRISM"
